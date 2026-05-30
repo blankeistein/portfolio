@@ -252,8 +252,9 @@ function Nav() {
 function Hero() {
   return (
     <section id="hero" className="min-h-[92vh] flex flex-col-reverse md:flex-row items-center gap-10 md:gap-16 pt-12 md:pt-20 pb-12 px-5 sm:px-10 md:px-16 max-w-[1100px] mx-auto">
-      <FadeIn className="flex-1 text-center md:text-left">
-        <p className="font-caveat text-xl text-[#8B7D6B] mb-2 flex items-center justify-center md:justify-start gap-2">
+      {/* Hero text — rendered immediately, no fade-in to avoid hiding LCP element */}
+      <div className="flex-1 text-center md:text-left">
+        <p className="font-caveat text-xl text-[#5C4F3D] mb-2 flex items-center justify-center md:justify-start gap-2">
           <span className="inline-block animate-wave">👋</span>
           Halo, perkenalkan saya
         </p>
@@ -278,12 +279,13 @@ function Hero() {
             Hubungi Saya
           </a>
         </div>
-      </FadeIn>
+      </div>
 
-      <FadeIn delay="delay-200" className="shrink-0 relative w-[220px] h-[220px] md:w-[280px] md:h-[280px] mx-auto md:mx-0">
+      {/* Hero avatar — also rendered immediately */}
+      <div className="shrink-0 relative w-[220px] h-[220px] md:w-[280px] md:h-[280px] mx-auto md:mx-0">
         <div className="absolute top-[-14px] left-1/2 -translate-x-1/2 -rotate-3 w-20 h-6 bg-[rgba(200,220,255,0.55)] border border-[rgba(100,120,200,0.25)] rounded-sm" />
         <div className="w-[200px] h-[200px] md:w-[250px] md:h-[250px] border-[3px] border-[#1E1810] rounded-[46%_54%_52%_48%/48%_46%_54%_52%] overflow-hidden relative bg-[#FFF8E1] flex items-center justify-center shadow-[6px_6px_0_#1E1810] rotate-2">
-          <img src={avatar} alt="Avatar" className="w-32 h-32 md:w-40 md:h-40" />
+          <img src={avatar} alt="Avatar Andika Bagus Saputro" width="160" height="160" fetchPriority="high" className="w-32 h-32 md:w-40 md:h-40" />
         </div>
         <span className="absolute -top-2.5 right-2.5 font-caveat text-3xl font-bold text-[#1E1810] rotate-20">
           <IconStar className="w-7 h-7" />
@@ -291,8 +293,8 @@ function Hero() {
         <span className="absolute bottom-4 -left-1 font-caveat text-2xl font-bold text-[#8B7D6B] rotate-[-15deg] flex items-center gap-1">
           <IconStar className="w-4 h-4" /> coder <IconStar className="w-4 h-4" />
         </span>
-        <img src={heroArrow} alt="" className="absolute bottom-8 -right-10 w-20 rotate-25 opacity-50 hidden md:block" />
-      </FadeIn>
+        <img src={heroArrow} alt="" aria-hidden="true" className="absolute bottom-8 -right-10 w-20 rotate-25 opacity-50 hidden md:block" />
+      </div>
     </section>
   )
 }
@@ -300,12 +302,12 @@ function Hero() {
 function About() {
   return (
     <section id="about" className="py-16 md:py-20 px-5 sm:px-10 md:px-16 max-w-[1100px] mx-auto relative">
-      <span className="font-caveat text-lg text-[#8B7D6B] mb-1.5 block">// 01</span>
+      <span className="font-caveat text-lg text-[#5C4F3D] mb-1.5 block">// 01</span>
       <SecHeading underlineColor="#FFE566">Tentang Saya</SecHeading>
       <FadeIn>
         <div className="border-[2.5px] border-[#1E1810] rounded-[8px_12px_10px_6px] p-6 md:p-10 bg-[#FFF8E1] relative max-w-[760px] shadow-[5px_5px_0_#1E1810] rotate-[-0.4deg]">
           <div className="absolute -top-3.5 left-10 w-5 h-5 bg-[#FFB5CC] rounded-full border-2 border-[#1E1810] shadow-[1px_2px_0_#1E1810]" />
-          <span className="absolute -top-4 right-8 font-caveat text-sm text-[#8B7D6B] rotate-3 flex items-center gap-1">
+          <span className="absolute -top-4 right-8 font-caveat text-sm text-[#5C4F3D] rotate-3 flex items-center gap-1">
             dibuat dengan <IconCoffee className="w-4 h-4 inline" />
           </span>
           <p className="text-[16px] md:text-[17px] leading-[1.9] text-[#3E3428] mb-4">
@@ -322,7 +324,7 @@ function About() {
             ].map((s) => (
               <div key={s.label} className={`bg-[#FFFCF0] border-2 border-[#1E1810] rounded-[6px_10px_8px_4px] px-5 py-4 text-center min-w-[110px] ${s.rot} shadow-[3px_3px_0_#1E1810] transition-all duration-200 hover:rotate-0 hover:scale-[1.03] hover:shadow-[5px_5px_0_#1E1810]`}>
                 <span className="font-caveat text-4xl font-bold text-[#1E1810] block">{s.num}</span>
-                <span className="text-sm text-[#8B7D6B]">{s.label}</span>
+                <span className="text-sm text-[#5C4F3D]">{s.label}</span>
               </div>
             ))}
           </div>
@@ -338,7 +340,7 @@ function About() {
 function Projects() {
   return (
     <section id="projects" className="py-16 md:py-20 px-5 sm:px-10 md:px-16 max-w-[1100px] mx-auto">
-      <span className="font-caveat text-lg text-[#8B7D6B] mb-1.5 block">// 02</span>
+      <span className="font-caveat text-lg text-[#5C4F3D] mb-1.5 block">// 02</span>
       <SecHeading underlineColor="#A8D4F5">Proyek Saya</SecHeading>
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8 mt-2">
         {projects.map((p) => (
@@ -376,7 +378,7 @@ function Projects() {
 function Skills() {
   return (
     <section id="skills" className="py-16 md:py-20 px-5 sm:px-10 md:px-16 max-w-[1100px] mx-auto">
-      <span className="font-caveat text-lg text-[#8B7D6B] mb-1.5 block">// 03</span>
+      <span className="font-caveat text-lg text-[#5C4F3D] mb-1.5 block">// 03</span>
       <SecHeading underlineColor="#FFB5CC">Skill &amp; Tools</SecHeading>
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-8 items-start">
         {skillCategories.map((cat) => (
@@ -399,7 +401,7 @@ function Skills() {
                         style={{ width: '0%' }}
                       />
                     </div>
-                    <span className="font-caveat text-sm font-bold min-w-[36px] text-[#8B7D6B]">{sk.pct}%</span>
+                    <span className="font-caveat text-sm font-bold min-w-[36px] text-[#5C4F3D]">{sk.pct}%</span>
                   </div>
                 ))}
               </div>
@@ -412,12 +414,14 @@ function Skills() {
 }
 
 function Contact() {
-  const ref = useRef(null);
+  const ref = useRef<HTMLButtonElement | null>(null);
   const [state, handleSubmit] = useForm("mpqnnkop");
 
   useEffect(() => {
     if (state.succeeded) {
       const btn = ref.current;
+      if (!btn) return;
+
       btn.innerHTML = '✓ Terkirim!'
       btn.style.background = '#2a7a4f'
       setTimeout(() => {
@@ -431,7 +435,7 @@ function Contact() {
 
   return (
     <section id="contact" className="py-16 md:py-20 px-5 sm:px-10 md:px-16 max-w-[1100px] mx-auto relative">
-      <span className="font-caveat text-lg text-[#8B7D6B] mb-1.5 block">// 04</span>
+      <span className="font-caveat text-lg text-[#5C4F3D] mb-1.5 block">// 04</span>
       <SecHeading underlineColor="#B8E8A0">Hubungi Saya</SecHeading>
       <div className="grid grid-cols-1 md:grid-cols-[1fr_1.2fr] gap-8 md:gap-12 items-start">
         <FadeIn>
@@ -476,7 +480,7 @@ function Contact() {
                   prefix={f.label}
                   field={f.name}
                   errors={state.errors}
-                  className="text-red-500 text-sm font-kalam"
+                  className="text-red-500 text-sm font-patrick"
                 />
               </div>
             ))}
@@ -503,9 +507,9 @@ function Contact() {
 
 function Footer() {
   return (
-    <footer className="border-t-2 border-[#D4C9A8] px-5 sm:px-10 md:px-16 py-6 flex items-center justify-between font-caveat text-base text-[#8B7D6B] flex-col sm:flex-row gap-2 text-center sm:text-left">
+    <footer className="border-t-2 border-[#D4C9A8] px-5 sm:px-10 md:px-16 py-6 flex items-center justify-between font-caveat text-base text-[#5C4F3D] flex-col sm:flex-row gap-2 text-center sm:text-left">
       <span>dibuat dengan <IconHeart className="inline w-4 h-4 text-red-400" /> + <IconCoffee className="inline w-4 h-4" /> oleh <strong className="text-[#1E1810]">Andika</strong></span>
-      <span>© 2026 · All rights reserved</span>
+      <span>© {new Date().getFullYear()} · All rights reserved</span>
     </footer>
   )
 }
@@ -513,10 +517,6 @@ function Footer() {
 export default function App() {
   return (
     <>
-      <link
-        href="https://fonts.googleapis.com/css2?family=Caveat:wght@400;600;700&family=Patrick+Hand&family=Kalam:wght@300;400;700&display=swap"
-        rel="stylesheet"
-      />
       {/* Notebook sidebar — hidden on mobile */}
       <div className="hidden md:block fixed left-0 top-0 bottom-0 w-[52px] bg-[#FFF8E1] border-r-[3px] border-[#D4C9A8] z-10 pointer-events-none" />
       <div
