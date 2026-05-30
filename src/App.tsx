@@ -1,0 +1,546 @@
+import { useEffect, useRef, useState } from 'react'
+import IconStar from './assets/icons/IconStar'
+import IconCoffee from './assets/icons/IconCoffee'
+import IconMonitor from './assets/icons/IconMonitor'
+import IconPalette from './assets/icons/IconPalette'
+import IconCloud from './assets/icons/IconCloud'
+import IconWrench from './assets/icons/IconWrench'
+import IconMail from './assets/icons/IconMail'
+import IconMapPin from './assets/icons/IconMapPin'
+import IconGithub from './assets/icons/IconGithub'
+import IconHeart from './assets/icons/IconHeart'
+import IconSend from './assets/icons/IconSend'
+import thumbAbsensi from './assets/thumb-absensi.svg'
+import thumbKasir from './assets/thumb-kasir.svg'
+import thumbInstansi from './assets/thumb-instansi.svg'
+import avatar from './assets/avatar.svg'
+import heroArrow from './assets/hero-arrow.svg'
+import { useForm, ValidationError } from '@formspree/react';
+
+const projects = [
+  {
+    id: 1,
+    title: 'Web Absensi Digital',
+    desc: 'Sistem absensi berbasis web untuk instansi & sekolah. Dilengkapi laporan harian, rekap bulanan, dan notifikasi keterlambatan secara real-time.',
+    badge: 'Laravel',
+    badgeBg: '',
+    tags: [
+      { label: 'Laravel', bg: 'bg-[#B8E8A0]' },
+      { label: 'MySQL', bg: 'bg-[#A8D4F5]' },
+      { label: 'Livewire', bg: '' },
+      { label: 'Bootstrap', bg: 'bg-[#FFE566]' },
+    ],
+    thumb: thumbAbsensi,
+    thumbBg: 'bg-[#F0FAF8]',
+    rotate: '-rotate-[0.8deg]',
+    delay: '',
+    tapeBg: 'bg-[rgba(200,220,255,0.55)]',
+  },
+  {
+    id: 2,
+    title: 'Kasir Rumah Makan',
+    desc: 'Sistem POS untuk rumah makan — manajemen menu, pemesanan, cetak struk, dan laporan penjualan harian/bulanan yang mudah digunakan.',
+    badge: 'POS',
+    badgeBg: 'bg-[#FFCBA4]',
+    tags: [
+      { label: 'Laravel', bg: 'bg-[#B8E8A0]' },
+      { label: 'React', bg: 'bg-[#FFCBA4]' },
+      { label: 'MySQL', bg: 'bg-[#A8D4F5]' },
+      { label: 'Inertia', bg: '' },
+    ],
+    thumb: thumbKasir,
+    thumbBg: 'bg-[#FFF3EE]',
+    rotate: 'rotate-[0.6deg]',
+    delay: 'delay-150',
+    tapeBg: 'bg-[rgba(255,200,180,0.5)]',
+  },
+  {
+    id: 3,
+    title: 'Website Instansi',
+    desc: 'Profil website resmi instansi pemerintahan/organisasi. Dilengkapi halaman berita, galeri kegiatan, layanan publik, dan panel admin yang mudah dikelola.',
+    badge: 'Gov',
+    badgeBg: 'bg-[#A8D4F5]',
+    tags: [
+      { label: 'Laravel', bg: 'bg-[#B8E8A0]' },
+      { label: 'Inertia', bg: 'bg-[#A8D4F5]' },
+      { label: 'React', bg: 'bg-[#FFB5CC]' },
+      { label: 'Tailwind', bg: '' },
+    ],
+    thumb: thumbInstansi,
+    thumbBg: 'bg-[#EEF6FF]',
+    rotate: '-rotate-[0.4deg]',
+    delay: 'delay-300',
+    tapeBg: 'bg-[rgba(168,212,245,0.5)]',
+  },
+]
+
+const skillCategories = [
+  {
+    icon: <IconMonitor className="w-4 h-4" />,
+    iconBg: 'bg-[#B8E8A0]',
+    title: 'Back-End',
+    fillColor: 'bg-[#B8E8A0]',
+    rotate: '-rotate-[0.5deg]',
+    delay: '',
+    skills: [
+      { name: 'Laravel', pct: 90 },
+      { name: 'PHP', pct: 85 },
+      { name: 'Node.js', pct: 70 },
+      { name: 'MySQL', pct: 82 },
+    ],
+  },
+  {
+    icon: <IconPalette className="w-4 h-4" />,
+    iconBg: 'bg-[#A8D4F5]',
+    title: 'Front-End',
+    fillColor: 'bg-[#A8D4F5]',
+    rotate: 'rotate-[0.6deg]',
+    delay: 'delay-100',
+    skills: [
+      { name: 'React', pct: 85 },
+      { name: 'TypeScript', pct: 78 },
+      { name: 'Tailwind', pct: 88 },
+      { name: 'Inertia.js', pct: 80 },
+    ],
+  },
+  {
+    icon: <IconCloud className="w-4 h-4" />,
+    iconBg: 'bg-[#FFE566]',
+    title: 'DevOps & Cloud',
+    fillColor: 'bg-[#FFE566]',
+    rotate: '-rotate-[0.3deg]',
+    delay: 'delay-200',
+    skills: [
+      { name: 'Git', pct: 88 },
+      { name: 'Docker', pct: 65 },
+      { name: 'GCP', pct: 60 },
+      { name: 'Firebase', pct: 90 },
+    ],
+  },
+  {
+    icon: <IconWrench className="w-4 h-4" />,
+    iconBg: 'bg-[#FFB5CC]',
+    title: 'Tools Lainnya',
+    fillColor: 'bg-[#FFB5CC]',
+    rotate: 'rotate-[0.4deg]',
+    delay: 'delay-300',
+    skills: [
+      { name: 'Vite', pct: 82 },
+      { name: 'Figma', pct: 70 },
+      { name: 'Livewire', pct: 75 },
+      { name: 'Linux', pct: 68 },
+    ],
+  },
+]
+
+function useFadeIn() {
+  const ref = useRef<HTMLDivElement>(null)
+  useEffect(() => {
+    const el = ref.current
+    if (!el) return
+    const obs = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((e) => {
+          if (e.isIntersecting) {
+            e.target.classList.add('opacity-100', 'translate-y-0')
+            e.target.classList.remove('opacity-0', 'translate-y-6')
+            e.target.querySelectorAll<HTMLElement>('[data-pct]').forEach((bar) => {
+              setTimeout(() => { bar.style.width = bar.dataset.pct + '%' }, 200)
+            })
+            obs.unobserve(e.target)
+          }
+        })
+      },
+      { threshold: 0.15 }
+    )
+    obs.observe(el)
+    return () => obs.disconnect()
+  }, [])
+  return ref
+}
+
+function FadeIn({ children, delay = '', className = '' }: { children: React.ReactNode; delay?: string; className?: string }) {
+  const ref = useFadeIn()
+  return (
+    <div ref={ref} className={`opacity-0 translate-y-6 transition-all duration-700 ${delay} ${className}`}>
+      {children}
+    </div>
+  )
+}
+
+function SecHeading({ children, underlineColor }: { children: React.ReactNode; underlineColor: string }) {
+  return (
+    <h2 className="font-caveat text-5xl font-bold text-[#1E1810] mb-10 relative inline-block">
+      {children}
+      <svg className="absolute -bottom-2 left-0 w-full overflow-visible" viewBox="0 0 200 12" height="12" fill="none">
+        <path d="M2 8 Q50 3 100 7 Q150 11 198 6" stroke={underlineColor} strokeWidth="6" strokeLinecap="round" />
+      </svg>
+    </h2>
+  )
+}
+
+function Nav() {
+  const [open, setOpen] = useState(false)
+
+  // Close menu on nav link click
+  const handleNavClick = () => setOpen(false)
+
+  // Close menu on outside click
+  useEffect(() => {
+    if (!open) return
+    const handler = (e: MouseEvent) => {
+      const nav = document.getElementById('main-nav')
+      if (nav && !nav.contains(e.target as Node)) setOpen(false)
+    }
+    document.addEventListener('mousedown', handler)
+    return () => document.removeEventListener('mousedown', handler)
+  }, [open])
+
+  const navLinks = [['#about', 'Tentang'], ['#projects', 'Proyek'], ['#skills', 'Skill'], ['#contact', 'Kontak']] as const
+
+  return (
+    <nav id="main-nav" className="sticky top-0 z-[100] bg-[rgba(255,252,240,0.92)] backdrop-blur-md border-b-2 border-[#1E1810] px-5 sm:px-10 md:px-20 py-3 flex items-center justify-between">
+      <a href="#" className="font-caveat text-2xl font-bold text-[#1E1810] no-underline relative after:content-[''] after:absolute after:-bottom-1 after:left-0 after:right-0 after:h-[3px] after:bg-[#FFE566] after:rounded-sm after:-rotate-1">
+        blankeistein dev
+      </a>
+
+      {/* Desktop menu */}
+      <ul className="hidden md:flex gap-8 list-none">
+        {navLinks.map(([href, label]) => (
+          <li key={href}>
+            <a
+              href={href}
+              className="font-caveat text-xl font-semibold text-[#3E3428] no-underline relative px-1 py-0.5 transition-colors duration-200 hover:text-[#1E1810] group"
+            >
+              <span className="absolute inset-0 bg-[#FFE566] scale-x-0 group-hover:scale-x-100 origin-left transition-transform duration-300 rounded-sm rotate-[-0.5deg] -z-10" />
+              {label}
+            </a>
+          </li>
+        ))}
+      </ul>
+
+      {/* Hamburger button */}
+      <button
+        className="md:hidden flex flex-col justify-center items-center w-10 h-10 gap-[5px] border-2 border-[#1E1810] rounded-[6px_10px_8px_6px] bg-[#FFFCF0] cursor-pointer"
+        onClick={() => setOpen((v) => !v)}
+        aria-label="Toggle menu"
+        aria-expanded={open}
+      >
+        <span className={`block w-5 h-[2.5px] bg-[#1E1810] rounded transition-all duration-300 origin-center ${open ? 'rotate-45 translate-y-[7.5px]' : ''}`} />
+        <span className={`block w-5 h-[2.5px] bg-[#1E1810] rounded transition-all duration-300 ${open ? 'opacity-0 scale-x-0' : ''}`} />
+        <span className={`block w-5 h-[2.5px] bg-[#1E1810] rounded transition-all duration-300 origin-center ${open ? '-rotate-45 -translate-y-[7.5px]' : ''}`} />
+      </button>
+
+      {/* Mobile dropdown */}
+      <div className={`md:hidden absolute top-full left-0 right-0 bg-[rgba(255,252,240,0.97)] backdrop-blur-md border-b-2 border-[#1E1810] overflow-hidden transition-all duration-300 ${open ? 'max-h-64 opacity-100' : 'max-h-0 opacity-0'}`}>
+        <ul className="flex flex-col list-none px-5 py-3 gap-1">
+          {navLinks.map(([href, label]) => (
+            <li key={href}>
+              <a
+                href={href}
+                onClick={handleNavClick}
+                className="font-caveat text-2xl font-semibold text-[#3E3428] no-underline block px-3 py-2 rounded-[5px_9px_7px_6px] transition-colors duration-200 hover:bg-[#FFE566] hover:text-[#1E1810]"
+              >
+                {label}
+              </a>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </nav>
+  )
+}
+
+function Hero() {
+  return (
+    <section id="hero" className="min-h-[92vh] flex flex-col-reverse md:flex-row items-center gap-10 md:gap-16 pt-12 md:pt-20 pb-12 px-5 sm:px-10 md:px-16 max-w-[1100px] mx-auto">
+      <FadeIn className="flex-1 text-center md:text-left">
+        <p className="font-caveat text-xl text-[#8B7D6B] mb-2 flex items-center justify-center md:justify-start gap-2">
+          <span className="inline-block animate-wave">👋</span>
+          Halo, perkenalkan saya
+        </p>
+        <h1 className="font-caveat text-[clamp(44px,10vw,88px)] font-bold leading-[1.05] text-[#1E1810] mb-3">
+          An<span className="relative inline-block before:content-[''] before:absolute before:bottom-1 before:-left-1 before:-right-1 before:h-9 before:bg-[#FFE566] before:-z-10 before:rotate-[-1.5deg] before:rounded-sm">dika</span><br />
+          Bagus Saputro
+        </h1>
+        <p className="font-caveat text-2xl md:text-3xl text-[#3E3428] mb-6">
+          Seorang{' '}
+          <span className="inline-block bg-[#A8D4F5] px-3 py-0.5 rounded-[4px_8px_3px_9px] border-2 border-[#1E1810] rotate-[-0.8deg] font-semibold">
+            Full-Stack Web Developer
+          </span>
+        </p>
+        <p className="text-[16px] md:text-[17px] text-[#3E3428] leading-[1.8] max-w-[480px] mb-9 mx-auto md:mx-0">
+          Saya membangun solusi digital yang berdampak nyata — dari sistem absensi, kasir, hingga website instansi pemerintah.
+        </p>
+        <div className="flex gap-4 flex-wrap justify-center md:justify-start">
+          <a href="#projects" className="font-caveat text-xl font-bold px-7 py-2.5 border-[2.5px] border-[#1E1810] rounded-[6px_12px_8px_10px] bg-[#1E1810] text-[#FFFCF0] no-underline transition-all duration-150 hover:-translate-x-0.5 hover:-translate-y-0.5 hover:shadow-[4px_4px_0_#1E1810]">
+            Lihat Proyek →
+          </a>
+          <a href="#contact" className="font-caveat text-xl font-bold px-7 py-2.5 border-[2.5px] border-[#1E1810] rounded-[6px_12px_8px_10px] text-[#1E1810] no-underline transition-all duration-150 hover:-translate-x-0.5 hover:-translate-y-0.5 hover:shadow-[4px_4px_0_#1E1810]">
+            Hubungi Saya
+          </a>
+        </div>
+      </FadeIn>
+
+      <FadeIn delay="delay-200" className="shrink-0 relative w-[220px] h-[220px] md:w-[280px] md:h-[280px] mx-auto md:mx-0">
+        <div className="absolute top-[-14px] left-1/2 -translate-x-1/2 -rotate-3 w-20 h-6 bg-[rgba(200,220,255,0.55)] border border-[rgba(100,120,200,0.25)] rounded-sm" />
+        <div className="w-[200px] h-[200px] md:w-[250px] md:h-[250px] border-[3px] border-[#1E1810] rounded-[46%_54%_52%_48%/48%_46%_54%_52%] overflow-hidden relative bg-[#FFF8E1] flex items-center justify-center shadow-[6px_6px_0_#1E1810] rotate-2">
+          <img src={avatar} alt="Avatar" className="w-32 h-32 md:w-40 md:h-40" />
+        </div>
+        <span className="absolute -top-2.5 right-2.5 font-caveat text-3xl font-bold text-[#1E1810] rotate-20">
+          <IconStar className="w-7 h-7" />
+        </span>
+        <span className="absolute bottom-4 -left-1 font-caveat text-2xl font-bold text-[#8B7D6B] rotate-[-15deg] flex items-center gap-1">
+          <IconStar className="w-4 h-4" /> coder <IconStar className="w-4 h-4" />
+        </span>
+        <img src={heroArrow} alt="" className="absolute bottom-8 -right-10 w-20 rotate-25 opacity-50 hidden md:block" />
+      </FadeIn>
+    </section>
+  )
+}
+
+function About() {
+  return (
+    <section id="about" className="py-16 md:py-20 px-5 sm:px-10 md:px-16 max-w-[1100px] mx-auto relative">
+      <span className="font-caveat text-lg text-[#8B7D6B] mb-1.5 block">// 01</span>
+      <SecHeading underlineColor="#FFE566">Tentang Saya</SecHeading>
+      <FadeIn>
+        <div className="border-[2.5px] border-[#1E1810] rounded-[8px_12px_10px_6px] p-6 md:p-10 bg-[#FFF8E1] relative max-w-[760px] shadow-[5px_5px_0_#1E1810] rotate-[-0.4deg]">
+          <div className="absolute -top-3.5 left-10 w-5 h-5 bg-[#FFB5CC] rounded-full border-2 border-[#1E1810] shadow-[1px_2px_0_#1E1810]" />
+          <span className="absolute -top-4 right-8 font-caveat text-sm text-[#8B7D6B] rotate-3 flex items-center gap-1">
+            dibuat dengan <IconCoffee className="w-4 h-4 inline" />
+          </span>
+          <p className="text-[16px] md:text-[17px] leading-[1.9] text-[#3E3428] mb-4">
+            Saya adalah seorang <strong className="font-caveat text-lg font-bold bg-[#B8E8A0] px-1.5 rounded text-[#1E1810]">Full-Stack Web Developer</strong> yang passionate dalam membangun solusi digital untuk kebutuhan nyata. Pengalaman saya mencakup pengembangan sistem berbasis web dari front-end hingga back-end dengan teknologi modern.
+          </p>
+          <p className="text-[16px] md:text-[17px] leading-[1.9] text-[#3E3428]">
+            Saya senang mengerjakan proyek yang memberikan <strong className="font-caveat text-lg font-bold bg-[#B8E8A0] px-1.5 rounded text-[#1E1810]">dampak langsung</strong> — mulai dari mempermudah absensi, mempercepat transaksi kasir, hingga meningkatkan profesionalitas website instansi pemerintah.
+          </p>
+          <div className="flex gap-4 flex-wrap mt-8 justify-center sm:justify-start">
+            {[
+              { num: '3+', label: 'Tahun Pengalaman', rot: '-rotate-1' },
+              { num: '10+', label: 'Proyek Selesai', rot: 'rotate-[0.8deg]' },
+              { num: '100%', label: 'Dedikasi', rot: '-rotate-[0.5deg]' },
+            ].map((s) => (
+              <div key={s.label} className={`bg-[#FFFCF0] border-2 border-[#1E1810] rounded-[6px_10px_8px_4px] px-5 py-4 text-center min-w-[110px] ${s.rot} shadow-[3px_3px_0_#1E1810] transition-all duration-200 hover:rotate-0 hover:scale-[1.03] hover:shadow-[5px_5px_0_#1E1810]`}>
+                <span className="font-caveat text-4xl font-bold text-[#1E1810] block">{s.num}</span>
+                <span className="text-sm text-[#8B7D6B]">{s.label}</span>
+              </div>
+            ))}
+          </div>
+        </div>
+      </FadeIn>
+      <span className="font-caveat text-2xl absolute top-16 right-5 md:right-20 text-[#8B7D6B] rotate-15 pointer-events-none select-none">
+        <IconStar className="w-6 h-6" />
+      </span>
+    </section>
+  )
+}
+
+function Projects() {
+  return (
+    <section id="projects" className="py-16 md:py-20 px-5 sm:px-10 md:px-16 max-w-[1100px] mx-auto">
+      <span className="font-caveat text-lg text-[#8B7D6B] mb-1.5 block">// 02</span>
+      <SecHeading underlineColor="#A8D4F5">Proyek Saya</SecHeading>
+      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8 mt-2">
+        {projects.map((p) => (
+          <FadeIn key={p.id} delay={p.delay}>
+            <div className={`border-[2.5px] border-[#1E1810] rounded-[8px_14px_10px_12px] bg-[#FFF8E1] relative shadow-[5px_5px_0_#1E1810] transition-all duration-200 ${p.rotate} hover:rotate-0! hover:-translate-y-1 hover:shadow-[8px_8px_0_#1E1810]`}>
+              <div className={`absolute -top-3.5 left-1/2 -translate-x-1/2 -rotate-2 w-[70px] h-[22px] ${p.tapeBg} border border-[rgba(100,120,200,0.3)] rounded-sm z-2`} />
+              <div className={`w-full h-[170px] border-b-[2.5px] border-[#1E1810] flex items-center justify-center relative overflow-hidden ${p.thumbBg}`}>
+                <img src={p.thumb} alt={p.title} className="w-full h-full object-contain" />
+                <span className={`absolute top-3 right-3 font-caveat text-[13px] font-bold px-2.5 py-0.5 border-2 border-[#1E1810] rounded-full ${p.badgeBg || 'bg-[#FFFCF0]'}`}>
+                  {p.badge}
+                </span>
+              </div>
+              <div className="p-5 md:p-6">
+                <h3 className="font-caveat text-2xl font-bold text-[#1E1810] mb-2.5 leading-tight">{p.title}</h3>
+                <p className="text-[15px] text-[#3E3428] leading-[1.75] mb-4">{p.desc}</p>
+                <div className="flex flex-wrap gap-2 mb-5">
+                  {p.tags.map((t) => (
+                    <span key={t.label} className={`font-caveat text-[15px] px-3 py-0.5 border-2 border-[#1E1810] rounded-full font-semibold ${t.bg || 'bg-[#FFFCF0]'}`}>
+                      {t.label}
+                    </span>
+                  ))}
+                </div>
+                <div className="flex gap-3">
+                  <a href="#" className="font-caveat text-base font-bold px-4 py-1.5 border-2 border-[#1E1810] rounded-[5px_8px_6px_7px] bg-[#1E1810] text-[#FFFCF0] no-underline transition-all duration-150 hover:-translate-x-0.5 hover:-translate-y-0.5 hover:shadow-[3px_3px_0_#1E1810]">Lihat</a>
+                  <a href="#" className="font-caveat text-base font-bold px-4 py-1.5 border-2 border-[#1E1810] rounded-[5px_8px_6px_7px] text-[#1E1810] no-underline transition-all duration-150 hover:-translate-x-0.5 hover:-translate-y-0.5 hover:shadow-[3px_3px_0_#1E1810]">GitHub</a>
+                </div>
+              </div>
+            </div>
+          </FadeIn>
+        ))}
+      </div>
+    </section>
+  )
+}
+
+function Skills() {
+  return (
+    <section id="skills" className="py-16 md:py-20 px-5 sm:px-10 md:px-16 max-w-[1100px] mx-auto">
+      <span className="font-caveat text-lg text-[#8B7D6B] mb-1.5 block">// 03</span>
+      <SecHeading underlineColor="#FFB5CC">Skill &amp; Tools</SecHeading>
+      <div className="grid grid-cols-1 sm:grid-cols-2 gap-8 items-start">
+        {skillCategories.map((cat) => (
+          <FadeIn key={cat.title} delay={cat.delay}>
+            <div className={`border-[2.5px] border-[#1E1810] rounded-[8px_14px_10px_6px] px-5 md:px-7 py-6 bg-[#FFF8E1] shadow-[4px_4px_0_#1E1810] ${cat.rotate}`}>
+              <div className="font-caveat text-xl font-bold text-[#1E1810] mb-4 flex items-center gap-2.5">
+                <div className={`w-8 h-8 border-2 border-[#1E1810] rounded-full flex items-center justify-center text-base shrink-0 ${cat.iconBg}`}>
+                  {cat.icon}
+                </div>
+                {cat.title}
+              </div>
+              <div className="flex flex-col gap-3">
+                {cat.skills.map((sk) => (
+                  <div key={sk.name} className="flex items-center gap-3.5">
+                    <span className="text-[15px] min-w-[80px] md:min-w-[90px] text-[#3E3428]">{sk.name}</span>
+                    <div className="flex-1 h-3.5 bg-[#FFFCF0] border-2 border-[#1E1810] rounded-full overflow-hidden">
+                      <div
+                        className={`h-full rounded-full transition-[width] duration-1200 ease-in-out ${cat.fillColor}`}
+                        data-pct={sk.pct}
+                        style={{ width: '0%' }}
+                      />
+                    </div>
+                    <span className="font-caveat text-sm font-bold min-w-[36px] text-[#8B7D6B]">{sk.pct}%</span>
+                  </div>
+                ))}
+              </div>
+            </div>
+          </FadeIn>
+        ))}
+      </div>
+    </section>
+  )
+}
+
+function Contact() {
+  const ref = useRef(null);
+  const [state, handleSubmit] = useForm("mpqnnkop");
+
+  useEffect(() => {
+    if (state.succeeded) {
+      const btn = ref.current;
+      btn.innerHTML = '✓ Terkirim!'
+      btn.style.background = '#2a7a4f'
+      setTimeout(() => {
+        btn.innerHTML = 'Kirim Pesan <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" style="display:inline;width:1.25rem;height:1.25rem;margin-left:0.5rem"><path d="M22 2L11 13"/><path d="M22 2L15 22l-4-9-9-4 20-7z"/></svg>'
+        btn.style.background = ''
+      }, 3000)
+    }
+
+  }, [state])
+
+
+  return (
+    <section id="contact" className="py-16 md:py-20 px-5 sm:px-10 md:px-16 max-w-[1100px] mx-auto relative">
+      <span className="font-caveat text-lg text-[#8B7D6B] mb-1.5 block">// 04</span>
+      <SecHeading underlineColor="#B8E8A0">Hubungi Saya</SecHeading>
+      <div className="grid grid-cols-1 md:grid-cols-[1fr_1.2fr] gap-8 md:gap-12 items-start">
+        <FadeIn>
+          <p className="text-base leading-[1.8] text-[#3E3428] mb-7">
+            Punya ide proyek, pertanyaan, atau sekadar ingin menyapa? Kirim pesan — saya biasanya balas dalam 1×24 jam!
+          </p>
+          {[
+            { icon: <IconMail className="w-5 h-5" />, text: 'dev.blankeistein@gmail.com' },
+            { icon: <IconMapPin className="w-5 h-5" />, text: 'Magetan, Jawa Timur, Indonesia' },
+            { icon: <IconGithub className="w-5 h-5" />, text: 'github.com/blankeistein' },
+          ].map((item) => (
+            <div key={item.text} className="flex items-center gap-3.5 mb-4 text-base text-[#3E3428]">
+              <div className="w-10 h-10 border-2 border-[#1E1810] rounded-[8px_12px_8px_10px] flex items-center justify-center text-lg bg-[#FFFCF0] shrink-0">
+                {item.icon}
+              </div>
+              <span className="break-all sm:break-normal">{item.text}</span>
+            </div>
+          ))}
+          <div className="mt-8 p-5 border-2 border-dashed border-[#8B7D6B] rounded-[8px_14px_10px_6px] bg-[#FFF8E1] rotate-[-0.6deg] max-w-[320px]">
+            <p className="font-caveat text-lg text-[#3E3428] leading-normal">
+              "Kode yang baik adalah kode yang dipahami oleh manusia, bukan hanya komputer." <IconStar className="inline w-4 h-4" />
+            </p>
+          </div>
+        </FadeIn>
+        <FadeIn delay="delay-150">
+          <form className="border-[2.5px] border-[#1E1810] rounded-[8px_14px_10px_12px] p-6 md:p-8 bg-[#FFF8E1] shadow-[5px_5px_0_#1E1810] rotate-[0.4deg] relative" onSubmit={handleSubmit}>
+            <div className="absolute -top-3.5 right-9 w-5 h-5 bg-[#FFCBA4] rounded-full border-2 border-[#1E1810] shadow-[1px_2px_0_#1E1810]" />
+            {[
+              { label: 'Nama', name: 'nama', type: 'text', placeholder: 'Nama lengkap kamu...' },
+              { label: 'Email', name: 'email', type: 'email', placeholder: 'email@example.com' },
+              { label: 'Subjek', name: 'subjek', type: 'text', placeholder: 'Tentang apa?' },
+            ].map((f) => (
+              <div key={f.label} className="mb-5">
+                <label className="font-caveat text-lg font-bold block mb-1.5 text-[#1E1810]">{f.label}</label>
+                <input
+                  type={f.type}
+                  placeholder={f.placeholder}
+                  name={f.name}
+                  className="w-full font-patrick text-[15px] px-3.5 py-2.5 border-2 border-[#1E1810] rounded-[5px_9px_7px_6px] bg-[#FFFCF0] text-[#1E1810] outline-none transition-shadow duration-150 focus:shadow-[3px_3px_0_#1E1810]"
+                />
+              </div>
+            ))}
+            <div className="mb-5">
+              <label className="font-caveat text-lg font-bold block mb-1.5 text-[#1E1810]">Pesan</label>
+              <textarea
+                placeholder="Ceritakan proyekmu atau pertanyaanmu..."
+                className="w-full font-patrick text-[15px] px-3.5 py-2.5 border-2 border-[#1E1810] rounded-[5px_9px_7px_6px] bg-[#FFFCF0] text-[#1E1810] outline-none transition-shadow duration-150 focus:shadow-[3px_3px_0_#1E1810] min-h-[110px] resize-y"
+                name="message"
+              />
+            </div>
+            <button ref={ref} className="w-full font-caveat text-2xl font-bold py-3 bg-[#1E1810] text-[#FFFCF0] border-[2.5px] border-[#1E1810] rounded-[6px_12px_8px_10px] cursor-pointer transition-all duration-150 hover:-translate-x-0.5 hover:-translate-y-0.5 hover:shadow-[4px_4px_0_#8B7D6B] flex items-center justify-center gap-2">
+              Kirim Pesan <IconSend className="w-5 h-5" />
+            </button>
+          </form>
+        </FadeIn>
+      </div>
+      <span className="font-caveat text-4xl absolute bottom-10 right-5 md:right-16 text-[#8B7D6B] rotate-[-10deg] pointer-events-none select-none">
+        <IconStar className="w-8 h-8" />
+      </span>
+    </section>
+  )
+}
+
+function Footer() {
+  return (
+    <footer className="border-t-2 border-[#D4C9A8] px-5 sm:px-10 md:px-16 py-6 flex items-center justify-between font-caveat text-base text-[#8B7D6B] flex-col sm:flex-row gap-2 text-center sm:text-left">
+      <span>dibuat dengan <IconHeart className="inline w-4 h-4 text-red-400" /> + <IconCoffee className="inline w-4 h-4" /> oleh <strong className="text-[#1E1810]">Andika</strong></span>
+      <span>© 2026 · All rights reserved</span>
+    </footer>
+  )
+}
+
+export default function App() {
+  return (
+    <>
+      <link
+        href="https://fonts.googleapis.com/css2?family=Caveat:wght@400;600;700&family=Patrick+Hand&family=Kalam:wght@300;400;700&display=swap"
+        rel="stylesheet"
+      />
+      {/* Notebook sidebar — hidden on mobile */}
+      <div className="hidden md:block fixed left-0 top-0 bottom-0 w-[52px] bg-[#FFF8E1] border-r-[3px] border-[#D4C9A8] z-10 pointer-events-none" />
+      <div
+        className="hidden md:block fixed left-0 top-0 bottom-0 w-[52px] z-11 pointer-events-none"
+        style={{
+          backgroundImage: 'repeating-radial-gradient(circle at 26px 0, transparent 0, transparent 14px, #8B7D6B 14px, #8B7D6B 16px, transparent 16px, transparent 32px)',
+          backgroundSize: '52px 32px',
+        }}
+      />
+      <div
+        className="fixed inset-0 -z-10"
+        style={{
+          backgroundImage: 'repeating-linear-gradient(transparent 0px, transparent 31px, #D4C9A8 31px, #D4C9A8 32px)',
+          backgroundColor: '#FFFCF0',
+        }}
+      />
+      <Nav />
+      <main className="md:pl-[68px]">
+        <Hero />
+        <About />
+        <Projects />
+        <Skills />
+        <Contact />
+      </main>
+      <div className="md:pl-[68px]">
+        <Footer />
+      </div>
+    </>
+  )
+}

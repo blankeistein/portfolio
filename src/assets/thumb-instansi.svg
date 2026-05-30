@@ -1,0 +1,31 @@
+<svg viewBox="0 0 280 170" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <rect x="20" y="15" width="240" height="140" rx="8" fill="#FFFCF0" stroke="#1E1810" stroke-width="2"/>
+  <rect x="20" y="15" width="240" height="26" rx="8" fill="#A8D4F5" stroke="#1E1810" stroke-width="2"/>
+  <circle cx="34" cy="28" r="4" fill="#E55C5C" stroke="#1E1810" stroke-width="1"/>
+  <circle cx="48" cy="28" r="4" fill="#FFE566" stroke="#1E1810" stroke-width="1"/>
+  <circle cx="62" cy="28" r="4" fill="#B8E8A0" stroke="#1E1810" stroke-width="1"/>
+  <rect x="78" y="21" width="140" height="14" rx="3" fill="#FFFCF0" stroke="#D4C9A8" stroke-width="1"/>
+  <text x="148" y="31" text-anchor="middle" font-family="'Patrick Hand',cursive" font-size="9" fill="#8B7D6B">kecamatan-sample.go.id</text>
+  <rect x="20" y="41" width="240" height="50" fill="#1E1810"/>
+  <rect x="20" y="78" width="240" height="13" fill="#1E1810"/>
+  <circle cx="50" cy="66" r="16" fill="#FFE566" stroke="#D4C9A8" stroke-width="1"/>
+  <text x="50" y="70" text-anchor="middle" font-family="'Patrick Hand',cursive" font-size="10" font-weight="700" fill="#1E1810">GOV</text>
+  <text x="130" y="58" text-anchor="middle" font-family="'Patrick Hand',cursive" font-size="11" font-weight="700" fill="#FFFCF0">Kecamatan Sample</text>
+  <text x="130" y="72" text-anchor="middle" font-family="'Patrick Hand',cursive" font-size="9" fill="#D4C9A8">Melayani Dengan Sepenuh Hati</text>
+  <text x="72" y="89" text-anchor="middle" font-family="'Patrick Hand',cursive" font-size="8" fill="#FFFCF0">Beranda</text>
+  <text x="120" y="89" text-anchor="middle" font-family="'Patrick Hand',cursive" font-size="8" fill="#FFFCF0">Profil</text>
+  <text x="164" y="89" text-anchor="middle" font-family="'Patrick Hand',cursive" font-size="8" fill="#FFFCF0">Layanan</text>
+  <text x="210" y="89" text-anchor="middle" font-family="'Patrick Hand',cursive" font-size="8" fill="#FFFCF0">Berita</text>
+  <rect x="28" y="98" width="66" height="46" rx="4" fill="#F0F8FF" stroke="#D4C9A8" stroke-width="1.5"/>
+  <rect x="107" y="98" width="66" height="46" rx="4" fill="#F0F8FF" stroke="#D4C9A8" stroke-width="1.5"/>
+  <rect x="186" y="98" width="66" height="46" rx="4" fill="#F0F8FF" stroke="#D4C9A8" stroke-width="1.5"/>
+  <text x="61" y="115" text-anchor="middle" font-family="'Patrick Hand',cursive" font-size="9" font-weight="700" fill="#1E1810">KTP</text>
+  <text x="61" y="127" text-anchor="middle" font-family="'Patrick Hand',cursive" font-size="8" fill="#8B7D6B">Permohonan</text>
+  <text x="61" y="137" text-anchor="middle" font-family="'Patrick Hand',cursive" font-size="8" fill="#8B7D6B">layanan KTP</text>
+  <text x="140" y="115" text-anchor="middle" font-family="'Patrick Hand',cursive" font-size="9" font-weight="700" fill="#1E1810">Berita</text>
+  <text x="140" y="127" text-anchor="middle" font-family="'Patrick Hand',cursive" font-size="8" fill="#8B7D6B">Informasi</text>
+  <text x="140" y="137" text-anchor="middle" font-family="'Patrick Hand',cursive" font-size="8" fill="#8B7D6B">terkini</text>
+  <text x="219" y="115" text-anchor="middle" font-family="'Patrick Hand',cursive" font-size="9" font-weight="700" fill="#1E1810">Kontak</text>
+  <text x="219" y="127" text-anchor="middle" font-family="'Patrick Hand',cursive" font-size="8" fill="#8B7D6B">Hubungi</text>
+  <text x="219" y="137" text-anchor="middle" font-family="'Patrick Hand',cursive" font-size="8" fill="#8B7D6B">kami</text>
+</svg>
