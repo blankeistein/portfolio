@@ -199,9 +199,9 @@ function Nav() {
   const navLinks = [['#about', 'Tentang'], ['#projects', 'Proyek'], ['#skills', 'Skill'], ['#contact', 'Kontak']] as const
 
   return (
-    <nav id="main-nav" className="sticky top-0 z-[100] bg-[rgba(255,252,240,0.92)] backdrop-blur-md border-b-2 border-[#1E1810] px-5 sm:px-10 md:px-20 py-3 flex items-center justify-between">
+    <nav id="main-nav" className="sticky top-0 z-100 bg-[rgba(255,252,240,0.92)] backdrop-blur-md border-b-2 border-[#1E1810] px-5 sm:px-10 md:px-20 py-3 flex items-center justify-between">
       <a href="#" className="font-caveat text-2xl font-bold text-[#1E1810] no-underline relative after:content-[''] after:absolute after:-bottom-1 after:left-0 after:right-0 after:h-[3px] after:bg-[#FFE566] after:rounded-sm after:-rotate-1">
-        blankeistein dev
+        blankeistein.dev
       </a>
 
       {/* Desktop menu */}
@@ -228,7 +228,7 @@ function Nav() {
       >
         <span className={`block w-5 h-[2.5px] bg-[#1E1810] rounded transition-all duration-300 origin-center ${open ? 'rotate-45 translate-y-[7.5px]' : ''}`} />
         <span className={`block w-5 h-[2.5px] bg-[#1E1810] rounded transition-all duration-300 ${open ? 'opacity-0 scale-x-0' : ''}`} />
-        <span className={`block w-5 h-[2.5px] bg-[#1E1810] rounded transition-all duration-300 origin-center ${open ? '-rotate-45 -translate-y-[7.5px]' : ''}`} />
+        <span className={`block w-5 h-[2.5px] bg-[#1E1810] rounded transition-all duration-300 origin-center ${open ? '-rotate-45 translate-y-[-7.5px]' : ''}`} />
       </button>
 
       {/* Mobile dropdown */}
@@ -467,13 +467,19 @@ function Contact() {
               { label: 'Email', name: 'email', type: 'email', placeholder: 'email@example.com' },
               { label: 'Subjek', name: 'subjek', type: 'text', placeholder: 'Tentang apa?' },
             ].map((f) => (
-              <div key={f.label} className="mb-5">
+              <div key={f.label} className="mb-5 space-y-1">
                 <label className="font-caveat text-lg font-bold block mb-1.5 text-[#1E1810]">{f.label}</label>
                 <input
                   type={f.type}
                   placeholder={f.placeholder}
                   name={f.name}
                   className="w-full font-patrick text-[15px] px-3.5 py-2.5 border-2 border-[#1E1810] rounded-[5px_9px_7px_6px] bg-[#FFFCF0] text-[#1E1810] outline-none transition-shadow duration-150 focus:shadow-[3px_3px_0_#1E1810]"
+                />
+                <ValidationError
+                  prefix={f.label}
+                  field={f.name}
+                  errors={state.errors}
+                  className="text-red-500 text-sm font-kalam"
                 />
               </div>
             ))}
