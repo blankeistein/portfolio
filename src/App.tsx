@@ -56,21 +56,19 @@ const projects = [
   },
   {
     id: 3,
-    title: 'Website Instansi',
-    desc: 'Profil website resmi instansi pemerintahan/organisasi. Dilengkapi halaman berita, galeri kegiatan, layanan publik, dan panel admin yang mudah dikelola.',
-    badge: 'Gov',
+    title: 'Website Perusahaan',
+    desc: 'Profil website resmi perusahaan/bisnis. Dilengkapi halaman produk, portofolio, blog, dan panel admin yang mudah dikelola untuk meningkatkan kredibilitas bisnis.',
+    badge: 'Corp',
     badgeBg: 'bg-[#A8D4F5]',
     tags: [
-      { label: 'Laravel', bg: 'bg-[#B8E8A0]' },
-      { label: 'Inertia', bg: 'bg-[#A8D4F5]' },
-      { label: 'React', bg: 'bg-[#FFB5CC]' },
-      { label: 'Tailwind', bg: '' },
+      { label: 'Wordpress', bg: 'bg-[#A8D4F5]' },
     ],
     thumb: thumbInstansi,
     thumbBg: 'bg-[#EEF6FF]',
     rotate: '-rotate-[0.4deg]',
     delay: 'delay-300',
     tapeBg: 'bg-[rgba(168,212,245,0.5)]',
+    link: '//lestariilmu.id'
   },
 ]
 
@@ -270,7 +268,7 @@ function Hero() {
           </span>
         </p>
         <p className="text-[16px] md:text-[17px] text-[#3E3428] leading-[1.8] max-w-[480px] mb-9 mx-auto md:mx-0">
-          Saya membangun solusi digital yang berdampak nyata — dari sistem absensi, kasir, hingga website instansi pemerintah.
+          Saya membangun aplikasi web yang fungsional, cepat, dan mudah digunakan — dengan fokus pada kualitas kode dan pengalaman pengguna yang baik.
         </p>
         <div className="flex gap-4 flex-wrap justify-center md:justify-start">
           <a href="#projects" className="font-caveat text-xl font-bold px-7 py-2.5 border-[2.5px] border-[#1E1810] rounded-[6px_12px_8px_10px] bg-[#1E1810] text-[#FFFCF0] no-underline transition-all duration-150 hover:-translate-x-0.5 hover:-translate-y-0.5 hover:shadow-[4px_4px_0_#1E1810]">
@@ -314,7 +312,7 @@ function About() {
             Saya adalah seorang <strong className="font-caveat text-lg font-bold bg-[#B8E8A0] px-1.5 rounded text-[#1E1810]">Full-Stack Web Developer</strong> yang passionate dalam membangun solusi digital untuk kebutuhan nyata. Pengalaman saya mencakup pengembangan sistem berbasis web dari front-end hingga back-end dengan teknologi modern.
           </p>
           <p className="text-[16px] md:text-[17px] leading-[1.9] text-[#3E3428]">
-            Saya senang mengerjakan proyek yang memberikan <strong className="font-caveat text-lg font-bold bg-[#B8E8A0] px-1.5 rounded text-[#1E1810]">dampak langsung</strong> — mulai dari mempermudah absensi, mempercepat transaksi kasir, hingga meningkatkan profesionalitas website instansi pemerintah.
+            Saya senang mengerjakan proyek yang memberikan <strong className="font-caveat text-lg font-bold bg-[#B8E8A0] px-1.5 rounded text-[#1E1810]">dampak langsung</strong> — menulis kode yang bersih, merancang arsitektur yang solid, dan menghadirkan produk yang benar-benar berguna bagi penggunanya.
           </p>
           <div className="flex gap-4 flex-wrap mt-8 justify-center sm:justify-start">
             {[
@@ -347,8 +345,8 @@ function Projects() {
           <FadeIn key={p.id} delay={p.delay}>
             <div className={`border-[2.5px] border-[#1E1810] rounded-[8px_14px_10px_12px] bg-[#FFF8E1] relative shadow-[5px_5px_0_#1E1810] transition-all duration-200 ${p.rotate} hover:rotate-0! hover:-translate-y-1 hover:shadow-[8px_8px_0_#1E1810]`}>
               <div className={`absolute -top-3.5 left-1/2 -translate-x-1/2 -rotate-2 w-[70px] h-[22px] ${p.tapeBg} border border-[rgba(100,120,200,0.3)] rounded-sm z-2`} />
-              <div className={`w-full h-[170px] border-b-[2.5px] border-[#1E1810] flex items-center justify-center relative overflow-hidden ${p.thumbBg}`}>
-                <img src={p.thumb} alt={p.title} className="w-full h-full object-contain" />
+              <div className={`w-full h-[200px] border-b-[2.5px] border-[#1E1810] relative overflow-hidden ${p.thumbBg}`}>
+                <img src={p.thumb} alt={p.title} className="w-full h-full object-cover object-top" />
                 <span className={`absolute top-3 right-3 font-caveat text-[13px] font-bold px-2.5 py-0.5 border-2 border-[#1E1810] rounded-full ${p.badgeBg || 'bg-[#FFFCF0]'}`}>
                   {p.badge}
                 </span>
@@ -364,8 +362,7 @@ function Projects() {
                   ))}
                 </div>
                 <div className="flex gap-3">
-                  <a href="#" className="font-caveat text-base font-bold px-4 py-1.5 border-2 border-[#1E1810] rounded-[5px_8px_6px_7px] bg-[#1E1810] text-[#FFFCF0] no-underline transition-all duration-150 hover:-translate-x-0.5 hover:-translate-y-0.5 hover:shadow-[3px_3px_0_#1E1810]">Lihat</a>
-                  <a href="#" className="font-caveat text-base font-bold px-4 py-1.5 border-2 border-[#1E1810] rounded-[5px_8px_6px_7px] text-[#1E1810] no-underline transition-all duration-150 hover:-translate-x-0.5 hover:-translate-y-0.5 hover:shadow-[3px_3px_0_#1E1810]">GitHub</a>
+                  <a href={p?.link ? p?.link : "#"} target="_blank" className="font-caveat text-base font-bold px-4 py-1.5 border-2 border-[#1E1810] rounded-[5px_8px_6px_7px] bg-[#1E1810] text-[#FFFCF0] no-underline transition-all duration-150 hover:-translate-x-0.5 hover:-translate-y-0.5 hover:shadow-[3px_3px_0_#1E1810]">Lihat</a>
                 </div>
               </div>
             </div>
