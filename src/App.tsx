@@ -81,10 +81,11 @@ const skillCategories = [
     rotate: '-rotate-[0.5deg]',
     delay: '',
     skills: [
-      { name: 'Laravel', pct: 90 },
-      { name: 'PHP', pct: 85 },
-      { name: 'Node.js', pct: 70 },
-      { name: 'MySQL', pct: 82 },
+      { name: 'Laravel', logo: 'laravel' },
+      { name: 'PHP', logo: 'php' },
+      { name: 'Node.js', logo: 'nodejs' },
+      { name: 'MySQL', logo: 'mysql' },
+      { name: 'REST API', logo: 'swagger' },
     ],
   },
   {
@@ -95,10 +96,13 @@ const skillCategories = [
     rotate: 'rotate-[0.6deg]',
     delay: 'delay-100',
     skills: [
-      { name: 'React', pct: 85 },
-      { name: 'TypeScript', pct: 78 },
-      { name: 'Tailwind', pct: 88 },
-      { name: 'Inertia.js', pct: 80 },
+      { name: 'React', logo: 'react' },
+      { name: 'TypeScript', logo: 'typescript' },
+      { name: 'JavaScript', logo: 'javascript' },
+      { name: 'HTML5', logo: 'html5' },
+      { name: 'CSS3', logo: 'css3' },
+      { name: 'Tailwind CSS', logo: 'tailwindcss' },
+      { name: 'Bootstrap', logo: 'bootstrap' },
     ],
   },
   {
@@ -109,10 +113,10 @@ const skillCategories = [
     rotate: '-rotate-[0.3deg]',
     delay: 'delay-200',
     skills: [
-      { name: 'Git', pct: 88 },
-      { name: 'Docker', pct: 65 },
-      { name: 'GCP', pct: 60 },
-      { name: 'Firebase', pct: 90 },
+      { name: 'Git', logo: 'git' },
+      { name: 'GitHub', logo: 'github' },
+      { name: 'Google Cloud', logo: 'googlecloud' },
+      { name: 'Firebase', logo: 'firebase' },
     ],
   },
   {
@@ -123,10 +127,14 @@ const skillCategories = [
     rotate: 'rotate-[0.4deg]',
     delay: 'delay-300',
     skills: [
-      { name: 'Vite', pct: 82 },
-      { name: 'Figma', pct: 70 },
-      { name: 'Livewire', pct: 75 },
-      { name: 'Linux', pct: 68 },
+      { name: 'Figma', logo: 'figma' },
+      { name: 'Linux', logo: 'linux' },
+      { name: 'WordPress', logo: 'wordpress' },
+      { name: 'Postman', logo: 'postman' },
+      { name: 'VS Code', logo: 'vscode' },
+      { name: 'Gemini', logoUrl: 'https://cdn.simpleicons.org/googlegemini/8E75B2' },
+      { name: 'Claude', logoUrl: 'https://cdn.simpleicons.org/anthropic/D97757' },
+      { name: 'Canva', logo: 'canva' },
     ],
   },
 ]
@@ -142,9 +150,6 @@ function useFadeIn() {
           if (e.isIntersecting) {
             e.target.classList.add('opacity-100', 'translate-y-0')
             e.target.classList.remove('opacity-0', 'translate-y-6')
-            e.target.querySelectorAll<HTMLElement>('[data-pct]').forEach((bar) => {
-              setTimeout(() => { bar.style.width = bar.dataset.pct + '%' }, 200)
-            })
             obs.unobserve(e.target)
           }
         })
@@ -179,9 +184,32 @@ function SecHeading({ children, underlineColor }: { children: React.ReactNode; u
 
 function Nav() {
   const [open, setOpen] = useState(false)
+  const [activeHref, setActiveHref] = useState<string | null>(null)
+  const navLinks = [['#about', 'Tentang'], ['#projects', 'Proyek'], ['#skills', 'Skill'], ['#contact', 'Kontak']] as const
 
   // Close menu on nav link click
   const handleNavClick = () => setOpen(false)
+
+  // Highlight the link for the section currently being read.
+  useEffect(() => {
+    const updateActiveLink = () => {
+      const readingLine = window.innerHeight * 0.35
+      const activeSection = [...navLinks]
+        .map(([href]) => ({ href, top: document.querySelector(href)?.getBoundingClientRect().top ?? Infinity }))
+        .filter(({ top }) => top <= readingLine)
+        .at(-1)
+
+      setActiveHref(activeSection?.href ?? null)
+    }
+
+    updateActiveLink()
+    window.addEventListener('scroll', updateActiveLink, { passive: true })
+    window.addEventListener('resize', updateActiveLink)
+    return () => {
+      window.removeEventListener('scroll', updateActiveLink)
+      window.removeEventListener('resize', updateActiveLink)
+    }
+  }, [])
 
   // Close menu on outside click
   useEffect(() => {
@@ -194,8 +222,6 @@ function Nav() {
     return () => document.removeEventListener('mousedown', handler)
   }, [open])
 
-  const navLinks = [['#about', 'Tentang'], ['#projects', 'Proyek'], ['#skills', 'Skill'], ['#contact', 'Kontak']] as const
-
   return (
     <nav id="main-nav" className="sticky top-0 z-100 bg-[rgba(255,252,240,0.92)] backdrop-blur-md border-b-2 border-[#1E1810] px-5 sm:px-10 md:px-20 py-3 flex items-center justify-between">
       <a href="#" className="font-caveat text-2xl font-bold text-[#1E1810] no-underline relative after:content-[''] after:absolute after:-bottom-1 after:left-0 after:right-0 after:h-[3px] after:bg-[#FFE566] after:rounded-sm after:-rotate-1">
@@ -204,17 +230,22 @@ function Nav() {
 
       {/* Desktop menu */}
       <ul className="hidden md:flex gap-8 list-none">
-        {navLinks.map(([href, label]) => (
+        {navLinks.map(([href, label]) => {
+          const isActive = activeHref === href
+          return (
           <li key={href}>
             <a
               href={href}
-              className="font-caveat text-xl font-semibold text-[#3E3428] no-underline relative px-1 py-0.5 transition-colors duration-200 hover:text-[#1E1810] group"
+              onClick={() => setActiveHref(href)}
+              aria-current={isActive ? 'page' : undefined}
+              className={`font-caveat text-xl font-semibold no-underline relative px-1 py-0.5 transition-colors duration-200 hover:text-[#1E1810] group ${isActive ? 'text-[#1E1810]' : 'text-[#3E3428]'}`}
             >
-              <span className="absolute inset-0 bg-[#FFE566] scale-x-0 group-hover:scale-x-100 origin-left transition-transform duration-300 rounded-sm rotate-[-0.5deg] -z-10" />
+              <span className={`absolute inset-0 bg-[#FFE566] origin-left transition-transform duration-300 rounded-sm rotate-[-0.5deg] -z-10 ${isActive ? 'scale-x-100' : 'scale-x-0 group-hover:scale-x-100'}`} />
               {label}
             </a>
           </li>
-        ))}
+          )
+        })}
       </ul>
 
       {/* Hamburger button */}
@@ -232,17 +263,21 @@ function Nav() {
       {/* Mobile dropdown */}
       <div className={`md:hidden absolute top-full left-0 right-0 bg-[rgba(255,252,240,0.97)] backdrop-blur-md border-b-2 border-[#1E1810] overflow-hidden transition-all duration-300 ${open ? 'max-h-64 opacity-100' : 'max-h-0 opacity-0'}`}>
         <ul className="flex flex-col list-none px-5 py-3 gap-1">
-          {navLinks.map(([href, label]) => (
-            <li key={href}>
-              <a
-                href={href}
-                onClick={handleNavClick}
-                className="font-caveat text-2xl font-semibold text-[#3E3428] no-underline block px-3 py-2 rounded-[5px_9px_7px_6px] transition-colors duration-200 hover:bg-[#FFE566] hover:text-[#1E1810]"
-              >
-                {label}
-              </a>
-            </li>
-          ))}
+        {navLinks.map(([href, label]) => {
+          const isActive = activeHref === href
+          return (
+          <li key={href}>
+            <a
+              href={href}
+              onClick={() => { handleNavClick(); setActiveHref(href) }}
+              aria-current={isActive ? 'page' : undefined}
+              className={`font-caveat text-2xl font-semibold no-underline block px-3 py-2 rounded-[5px_9px_7px_6px] transition-colors duration-200 hover:bg-[#FFE566] hover:text-[#1E1810] ${isActive ? 'bg-[#FFE566] text-[#1E1810]' : 'text-[#3E3428]'}`}
+            >
+              {label}
+            </a>
+          </li>
+          )
+        })}
         </ul>
       </div>
     </nav>
@@ -259,7 +294,7 @@ function Hero() {
           Halo, perkenalkan saya
         </p>
         <h1 className="font-caveat text-[clamp(44px,10vw,88px)] font-bold leading-[1.05] text-[#1E1810] mb-3">
-          An<span className="relative inline-block before:content-[''] before:absolute before:bottom-1 before:-left-1 before:-right-1 before:h-9 before:bg-[#FFE566] before:-z-10 before:rotate-[-1.5deg] before:rounded-sm">dika</span><br />
+          An<span className="relative inline-block before:content-[''] before:absolute before:bottom-1 before:-left-1 before:-right-1 before:h-9 before:bg-[#FFE566] before:-z-10 before:rotate-[-1.5deg] before:rounded-sm">Dika</span><br />
           Bagus Saputro
         </h1>
         <p className="font-caveat text-2xl md:text-3xl text-[#3E3428] mb-6">
@@ -379,7 +414,7 @@ function Skills() {
   return (
     <section id="skills" className="py-16 md:py-20 px-5 sm:px-10 md:px-16 max-w-[1100px] mx-auto">
       <span className="font-caveat text-lg text-[#5C4F3D] mb-1.5 block">// 03</span>
-      <SecHeading underlineColor="#FFB5CC">Skill &amp; Tools</SecHeading>
+      <SecHeading underlineColor="#FFB5CC">Tech Stack</SecHeading>
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-8 items-start">
         {skillCategories.map((cat) => (
           <FadeIn key={cat.title} delay={cat.delay}>
@@ -390,18 +425,18 @@ function Skills() {
                 </div>
                 {cat.title}
               </div>
-              <div className="flex flex-col gap-3">
+              <div className="grid grid-cols-2 gap-3">
                 {cat.skills.map((sk) => (
-                  <div key={sk.name} className="flex items-center gap-3.5">
-                    <span className="text-[15px] min-w-[80px] md:min-w-[90px] text-[#3E3428]">{sk.name}</span>
-                    <div className="flex-1 h-3.5 bg-[#FFFCF0] border-2 border-[#1E1810] rounded-full overflow-hidden">
-                      <div
-                        className={`h-full rounded-full transition-[width] duration-1200 ease-in-out ${cat.fillColor}`}
-                        data-pct={sk.pct}
-                        style={{ width: '0%' }}
+                  <div key={sk.name} className="flex items-center gap-2.5 rounded-[7px_10px_8px_6px] border-2 border-[#1E1810] bg-[#FFFCF0] px-2.5 py-2 transition-transform duration-150 hover:-translate-y-0.5">
+                    <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-[7px_9px_6px_8px] border-2 border-[#1E1810] bg-white p-1.5">
+                      <img
+                        src={sk.logoUrl || `https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/${sk.logo}/${sk.logo}-original.svg`}
+                        alt={`${sk.name} logo`}
+                        className="h-full w-full object-contain"
+                        loading="lazy"
                       />
                     </div>
-                    <span className="font-caveat text-sm font-bold min-w-[36px] text-[#5C4F3D]">{sk.pct}%</span>
+                    <span className="text-[15px] leading-tight text-[#3E3428]">{sk.name}</span>
                   </div>
                 ))}
               </div>
@@ -508,7 +543,7 @@ function Contact() {
 function Footer() {
   return (
     <footer className="border-t-2 border-[#D4C9A8] px-5 sm:px-10 md:px-16 py-6 flex items-center justify-between font-caveat text-base text-[#5C4F3D] flex-col sm:flex-row gap-2 text-center sm:text-left">
-      <span>dibuat dengan <IconHeart className="inline w-4 h-4 text-red-400" /> + <IconCoffee className="inline w-4 h-4" /> oleh <strong className="text-[#1E1810]">Andika</strong></span>
+      <span>dibuat dengan <IconHeart className="inline w-4 h-4 text-red-400" /> + <IconCoffee className="inline w-4 h-4" /> oleh <strong className="text-[#1E1810]">Andika + teman AI-nya</strong></span>
       <span>© {new Date().getFullYear()} · All rights reserved</span>
     </footer>
   )
