@@ -1,0 +1,11 @@
+{
+  "name": "blankeistein-contact",
+  "main": "src/index.ts",
+  "compatibility_date": "2026-08-04",
+  "send_email": [
+    {
+      "name": "EMAIL",
+      "destination_address": "dev.blankeistein@gmail.com"
+    }
+  ]
+}

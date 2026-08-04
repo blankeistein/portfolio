@@ -15,7 +15,18 @@ import thumbKasir from './assets/thumb-kasir.svg'
 import thumbInstansi from './assets/thumb-instansi.svg'
 import avatar from './assets/avatar.svg'
 import heroArrow from './assets/hero-arrow.svg'
-import { useForm, ValidationError } from '@formspree/react';
+
+const CONTACT_ENDPOINT = import.meta.env.VITE_CONTACT_ENDPOINT || '/api/contact'
+const TURNSTILE_SITE_KEY = import.meta.env.VITE_TURNSTILE_SITE_KEY
+
+declare global {
+  interface Window {
+    turnstile?: {
+      render: (container: HTMLElement, options: Record<string, unknown>) => string
+      reset: (widgetId?: string) => void
+    }
+  }
+}
 
 const projects = [
   {
@@ -294,8 +305,7 @@ function Hero() {
           Halo, perkenalkan saya
         </p>
         <h1 className="font-caveat text-[clamp(44px,10vw,88px)] font-bold leading-[1.05] text-[#1E1810] mb-3">
-          An<span className="relative inline-block before:content-[''] before:absolute before:bottom-1 before:-left-1 before:-right-1 before:h-9 before:bg-[#FFE566] before:-z-10 before:rotate-[-1.5deg] before:rounded-sm">Dika</span><br />
-          Bagus Saputro
+          An-<span className="relative inline-block before:content-[''] before:absolute before:bottom-1 before:-left-1 before:-right-1 before:h-9 before:bg-[#FFE566] before:-z-10 before:rotate-[-1.5deg] before:rounded-sm">Dika</span><br />
         </h1>
         <p className="font-caveat text-2xl md:text-3xl text-[#3E3428] mb-6">
           Seorang{' '}
@@ -320,7 +330,7 @@ function Hero() {
       <div className="shrink-0 relative w-[220px] h-[220px] md:w-[280px] md:h-[280px] mx-auto md:mx-0">
         <div className="absolute top-[-14px] left-1/2 -translate-x-1/2 -rotate-3 w-20 h-6 bg-[rgba(200,220,255,0.55)] border border-[rgba(100,120,200,0.25)] rounded-sm" />
         <div className="w-[200px] h-[200px] md:w-[250px] md:h-[250px] border-[3px] border-[#1E1810] rounded-[46%_54%_52%_48%/48%_46%_54%_52%] overflow-hidden relative bg-[#FFF8E1] flex items-center justify-center shadow-[6px_6px_0_#1E1810] rotate-2">
-          <img src={avatar} alt="Avatar Andika Bagus Saputro" width="160" height="160" fetchPriority="high" className="w-32 h-32 md:w-40 md:h-40" />
+          <img src={avatar} alt="Avatar Andika" width="160" height="160" fetchPriority="high" className="w-32 h-32 md:w-40 md:h-40" />
         </div>
         <span className="absolute -top-2.5 right-2.5 font-caveat text-3xl font-bold text-[#1E1810] rotate-20">
           <IconStar className="w-7 h-7" />
@@ -450,7 +460,65 @@ function Skills() {
 
 function Contact() {
   const ref = useRef<HTMLButtonElement | null>(null);
-  const [state, handleSubmit] = useForm("mpqnnkop");
+  const state = { succeeded: false }
+  const [status, setStatus] = useState<'idle' | 'sending' | 'success' | 'error'>('idle')
+  const [turnstileToken, setTurnstileToken] = useState('')
+  const turnstileRef = useRef<HTMLDivElement>(null)
+  const turnstileWidgetId = useRef<string | undefined>(undefined)
+
+  useEffect(() => {
+    if (!TURNSTILE_SITE_KEY || !turnstileRef.current) return
+
+    const renderWidget = () => {
+      if (!window.turnstile || !turnstileRef.current || turnstileWidgetId.current) return
+      turnstileWidgetId.current = window.turnstile.render(turnstileRef.current, {
+        sitekey: TURNSTILE_SITE_KEY,
+        action: 'contact',
+        callback: (token: string) => setTurnstileToken(token),
+        'expired-callback': () => setTurnstileToken(''),
+        'error-callback': () => setTurnstileToken(''),
+      })
+    }
+
+    const script = document.querySelector<HTMLScriptElement>('script[src="https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit"]')
+    if (script) {
+      script.addEventListener('load', renderWidget)
+      renderWidget()
+      return () => script.removeEventListener('load', renderWidget)
+    }
+
+    const newScript = document.createElement('script')
+    newScript.src = 'https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit'
+    newScript.async = true
+    newScript.addEventListener('load', renderWidget)
+    document.head.appendChild(newScript)
+    return () => newScript.removeEventListener('load', renderWidget)
+  }, [])
+
+  const handleSubmit = async (event: React.FormEvent<HTMLFormElement>) => {
+    event.preventDefault()
+    if (!turnstileToken) {
+      setStatus('error')
+      return
+    }
+    setStatus('sending')
+    const form = event.currentTarget
+
+    try {
+      const response = await fetch(CONTACT_ENDPOINT, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ ...Object.fromEntries(new FormData(form)), turnstileToken }),
+      })
+      if (!response.ok) throw new Error('Unable to send message')
+      form.reset()
+      setStatus('success')
+      setTurnstileToken('')
+      window.turnstile?.reset(turnstileWidgetId.current)
+    } catch {
+      setStatus('error')
+    }
+  }
 
   useEffect(() => {
     if (state.succeeded) {
@@ -511,12 +579,6 @@ function Contact() {
                   name={f.name}
                   className="w-full font-patrick text-[15px] px-3.5 py-2.5 border-2 border-[#1E1810] rounded-[5px_9px_7px_6px] bg-[#FFFCF0] text-[#1E1810] outline-none transition-shadow duration-150 focus:shadow-[3px_3px_0_#1E1810]"
                 />
-                <ValidationError
-                  prefix={f.label}
-                  field={f.name}
-                  errors={state.errors}
-                  className="text-red-500 text-sm font-patrick"
-                />
               </div>
             ))}
             <div className="mb-5">
@@ -527,9 +589,13 @@ function Contact() {
                 name="message"
               />
             </div>
-            <button ref={ref} className="w-full font-caveat text-2xl font-bold py-3 bg-[#1E1810] text-[#FFFCF0] border-[2.5px] border-[#1E1810] rounded-[6px_12px_8px_10px] cursor-pointer transition-all duration-150 hover:-translate-x-0.5 hover:-translate-y-0.5 hover:shadow-[4px_4px_0_#8B7D6B] flex items-center justify-center gap-2">
-              Kirim Pesan <IconSend className="w-5 h-5" />
+            <div className="mb-5">
+              {TURNSTILE_SITE_KEY ? <div ref={turnstileRef} /> : <p className="text-sm text-red-600">Proteksi form belum dikonfigurasi.</p>}
+            </div>
+            <button type="submit" disabled={status === 'sending'} className="w-full font-caveat text-2xl font-bold py-3 bg-[#1E1810] text-[#FFFCF0] border-[2.5px] border-[#1E1810] rounded-[6px_12px_8px_10px] cursor-pointer transition-all duration-150 hover:-translate-x-0.5 hover:-translate-y-0.5 hover:shadow-[4px_4px_0_#8B7D6B] flex items-center justify-center gap-2 disabled:cursor-wait disabled:opacity-70">
+              {status === 'sending' ? 'Mengirim...' : status === 'success' ? '✓ Terkirim!' : 'Kirim Pesan'} <IconSend className="w-5 h-5" />
             </button>
+            {status === 'error' && <p className="mt-3 text-center text-red-600">Pesan gagal dikirim. Silakan coba lagi.</p>}
           </form>
         </FadeIn>
       </div>
