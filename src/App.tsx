@@ -18,6 +18,8 @@ import heroArrow from './assets/hero-arrow.svg'
 
 const CONTACT_ENDPOINT = import.meta.env.VITE_CONTACT_ENDPOINT || '/api/contact'
 const TURNSTILE_SITE_KEY = import.meta.env.VITE_TURNSTILE_SITE_KEY
+const isIndonesian = () => window.location.pathname === '/id' || window.location.pathname.startsWith('/id/')
+const localeText = (id: boolean, english: string, indonesian: string) => id ? indonesian : english
 
 declare global {
   interface Window {
@@ -31,8 +33,8 @@ declare global {
 const projects = [
   {
     id: 1,
-    title: 'Web Absensi Digital',
-    desc: 'Sistem absensi berbasis web untuk instansi & sekolah. Dilengkapi laporan harian, rekap bulanan, dan notifikasi keterlambatan secara real-time.',
+    title: ['Digital Attendance System', 'Web Absensi Digital'],
+    desc: ['A web-based attendance system for institutions and schools, complete with daily reports, monthly summaries, and real-time late-arrival notifications.', 'Sistem absensi berbasis web untuk instansi & sekolah. Dilengkapi laporan harian, rekap bulanan, dan notifikasi keterlambatan secara real-time.'],
     badge: 'Laravel',
     badgeBg: '',
     tags: [
@@ -49,8 +51,8 @@ const projects = [
   },
   {
     id: 2,
-    title: 'Kasir Rumah Makan',
-    desc: 'Sistem POS untuk rumah makan — manajemen menu, pemesanan, cetak struk, dan laporan penjualan harian/bulanan yang mudah digunakan.',
+    title: ['Restaurant Point of Sale', 'Kasir Rumah Makan'],
+    desc: ['A POS system for restaurants with menu management, ordering, receipt printing, and easy daily or monthly sales reports.', 'Sistem POS untuk rumah makan — manajemen menu, pemesanan, cetak struk, dan laporan penjualan harian/bulanan yang mudah digunakan.'],
     badge: 'POS',
     badgeBg: 'bg-[#FFCBA4]',
     tags: [
@@ -67,8 +69,8 @@ const projects = [
   },
   {
     id: 3,
-    title: 'Website Perusahaan',
-    desc: 'Profil website resmi perusahaan/bisnis. Dilengkapi halaman produk, portofolio, blog, dan panel admin yang mudah dikelola untuk meningkatkan kredibilitas bisnis.',
+    title: ['Company Website', 'Website Perusahaan'],
+    desc: ['An official company or business profile website with product pages, portfolio, blog, and an easy-to-manage admin panel.', 'Profil website resmi perusahaan/bisnis. Dilengkapi halaman produk, portofolio, blog, dan panel admin yang mudah dikelola untuk meningkatkan kredibilitas bisnis.'],
     badge: 'Corp',
     badgeBg: 'bg-[#A8D4F5]',
     tags: [
@@ -194,9 +196,10 @@ function SecHeading({ children, underlineColor }: { children: React.ReactNode; u
 }
 
 function Nav() {
+  const id = isIndonesian()
   const [open, setOpen] = useState(false)
   const [activeHref, setActiveHref] = useState<string | null>(null)
-  const navLinks = [['#about', 'Tentang'], ['#projects', 'Proyek'], ['#skills', 'Skill'], ['#contact', 'Kontak']] as const
+  const navLinks = [['#about', localeText(id, 'About', 'Tentang')], ['#projects', localeText(id, 'Projects', 'Proyek')], ['#skills', localeText(id, 'Skills', 'Skill')], ['#contact', localeText(id, 'Contact', 'Kontak')]] as const
 
   // Close menu on nav link click
   const handleNavClick = () => setOpen(false)
@@ -259,6 +262,10 @@ function Nav() {
         })}
       </ul>
 
+      <a href={`${id ? '/' : '/id/'}${window.location.hash}`} className="hidden md:block font-caveat text-lg font-bold text-[#1E1810] no-underline border-2 border-[#1E1810] rounded-[5px_8px_6px_7px] px-2.5 py-0.5 bg-[#FFFCF0] hover:bg-[#FFE566]" aria-label={localeText(id, 'Switch to Indonesian', 'Ganti ke bahasa Inggris')}>
+        {id ? 'EN' : 'ID'}
+      </a>
+
       {/* Hamburger button */}
       <button
         className="md:hidden flex flex-col justify-center items-center w-10 h-10 gap-[5px] border-2 border-[#1E1810] rounded-[6px_10px_8px_6px] bg-[#FFFCF0] cursor-pointer"
@@ -289,6 +296,7 @@ function Nav() {
           </li>
           )
         })}
+          <li><a href={`${id ? '/' : '/id/'}${window.location.hash}`} className="font-caveat text-2xl font-semibold text-[#3E3428] no-underline block px-3 py-2">{id ? 'English' : 'Indonesia'}</a></li>
         </ul>
       </div>
     </nav>
@@ -296,32 +304,33 @@ function Nav() {
 }
 
 function Hero() {
+  const id = isIndonesian()
   return (
     <section id="hero" className="min-h-[92vh] flex flex-col-reverse md:flex-row items-center gap-10 md:gap-16 pt-12 md:pt-20 pb-12 px-5 sm:px-10 md:px-16 max-w-[1100px] mx-auto">
       {/* Hero text — rendered immediately, no fade-in to avoid hiding LCP element */}
       <div className="flex-1 text-center md:text-left">
         <p className="font-caveat text-xl text-[#5C4F3D] mb-2 flex items-center justify-center md:justify-start gap-2">
           <span className="inline-block animate-wave">👋</span>
-          Halo, perkenalkan saya
+          {localeText(id, 'Hello, I am', 'Halo, perkenalkan saya')}
         </p>
         <h1 className="font-caveat text-[clamp(44px,10vw,88px)] font-bold leading-[1.05] text-[#1E1810] mb-3">
           An-<span className="relative inline-block before:content-[''] before:absolute before:bottom-1 before:-left-1 before:-right-1 before:h-9 before:bg-[#FFE566] before:-z-10 before:rotate-[-1.5deg] before:rounded-sm">Dika</span><br />
         </h1>
         <p className="font-caveat text-2xl md:text-3xl text-[#3E3428] mb-6">
-          Seorang{' '}
+          {localeText(id, 'A', 'Seorang')}{' '}
           <span className="inline-block bg-[#A8D4F5] px-3 py-0.5 rounded-[4px_8px_3px_9px] border-2 border-[#1E1810] rotate-[-0.8deg] font-semibold">
             Full-Stack Web Developer
           </span>
         </p>
         <p className="text-[16px] md:text-[17px] text-[#3E3428] leading-[1.8] max-w-[480px] mb-9 mx-auto md:mx-0">
-          Saya membangun aplikasi web yang fungsional, cepat, dan mudah digunakan — dengan fokus pada kualitas kode dan pengalaman pengguna yang baik.
+          {localeText(id, 'I build functional, fast, and easy-to-use web applications with a focus on code quality and great user experiences.', 'Saya membangun aplikasi web yang fungsional, cepat, dan mudah digunakan — dengan fokus pada kualitas kode dan pengalaman pengguna yang baik.')}
         </p>
         <div className="flex gap-4 flex-wrap justify-center md:justify-start">
           <a href="#projects" className="font-caveat text-xl font-bold px-7 py-2.5 border-[2.5px] border-[#1E1810] rounded-[6px_12px_8px_10px] bg-[#1E1810] text-[#FFFCF0] no-underline transition-all duration-150 hover:-translate-x-0.5 hover:-translate-y-0.5 hover:shadow-[4px_4px_0_#1E1810]">
-            Lihat Proyek →
+            {localeText(id, 'View Projects →', 'Lihat Proyek →')}
           </a>
           <a href="#contact" className="font-caveat text-xl font-bold px-7 py-2.5 border-[2.5px] border-[#1E1810] rounded-[6px_12px_8px_10px] text-[#1E1810] no-underline transition-all duration-150 hover:-translate-x-0.5 hover:-translate-y-0.5 hover:shadow-[4px_4px_0_#1E1810]">
-            Hubungi Saya
+            {localeText(id, 'Contact Me', 'Hubungi Saya')}
           </a>
         </div>
       </div>
@@ -345,27 +354,28 @@ function Hero() {
 }
 
 function About() {
+  const id = isIndonesian()
   return (
     <section id="about" className="py-16 md:py-20 px-5 sm:px-10 md:px-16 max-w-[1100px] mx-auto relative">
       <span className="font-caveat text-lg text-[#5C4F3D] mb-1.5 block">// 01</span>
-      <SecHeading underlineColor="#FFE566">Tentang Saya</SecHeading>
+      <SecHeading underlineColor="#FFE566">{localeText(id, 'About Me', 'Tentang Saya')}</SecHeading>
       <FadeIn>
         <div className="border-[2.5px] border-[#1E1810] rounded-[8px_12px_10px_6px] p-6 md:p-10 bg-[#FFF8E1] relative max-w-[760px] shadow-[5px_5px_0_#1E1810] rotate-[-0.4deg]">
           <div className="absolute -top-3.5 left-10 w-5 h-5 bg-[#FFB5CC] rounded-full border-2 border-[#1E1810] shadow-[1px_2px_0_#1E1810]" />
           <span className="absolute -top-4 right-8 font-caveat text-sm text-[#5C4F3D] rotate-3 flex items-center gap-1">
-            dibuat dengan <IconCoffee className="w-4 h-4 inline" />
+            {localeText(id, 'made with', 'dibuat dengan')} <IconCoffee className="w-4 h-4 inline" />
           </span>
           <p className="text-[16px] md:text-[17px] leading-[1.9] text-[#3E3428] mb-4">
-            Saya adalah seorang <strong className="font-caveat text-lg font-bold bg-[#B8E8A0] px-1.5 rounded text-[#1E1810]">Full-Stack Web Developer</strong> yang passionate dalam membangun solusi digital untuk kebutuhan nyata. Pengalaman saya mencakup pengembangan sistem berbasis web dari front-end hingga back-end dengan teknologi modern.
+            {id ? <>Saya adalah seorang <strong className="font-caveat text-lg font-bold bg-[#B8E8A0] px-1.5 rounded text-[#1E1810]">Full-Stack Web Developer</strong> yang passionate dalam membangun solusi digital untuk kebutuhan nyata. Pengalaman saya mencakup pengembangan sistem berbasis web dari front-end hingga back-end dengan teknologi modern.</> : <>I am a <strong className="font-caveat text-lg font-bold bg-[#B8E8A0] px-1.5 rounded text-[#1E1810]">Full-Stack Web Developer</strong> passionate about building practical digital solutions. My experience spans web-system development from front end to back end using modern technologies.</>}
           </p>
           <p className="text-[16px] md:text-[17px] leading-[1.9] text-[#3E3428]">
-            Saya senang mengerjakan proyek yang memberikan <strong className="font-caveat text-lg font-bold bg-[#B8E8A0] px-1.5 rounded text-[#1E1810]">dampak langsung</strong> — menulis kode yang bersih, merancang arsitektur yang solid, dan menghadirkan produk yang benar-benar berguna bagi penggunanya.
+            {id ? <>Saya senang mengerjakan proyek yang memberikan <strong className="font-caveat text-lg font-bold bg-[#B8E8A0] px-1.5 rounded text-[#1E1810]">dampak langsung</strong> — menulis kode yang bersih, merancang arsitektur yang solid, dan menghadirkan produk yang benar-benar berguna bagi penggunanya.</> : <>I enjoy projects with a <strong className="font-caveat text-lg font-bold bg-[#B8E8A0] px-1.5 rounded text-[#1E1810]">real impact</strong>—writing clean code, designing solid architecture, and delivering products that are genuinely useful.</>}
           </p>
           <div className="flex gap-4 flex-wrap mt-8 justify-center sm:justify-start">
             {[
-              { num: '3+', label: 'Tahun Pengalaman', rot: '-rotate-1' },
-              { num: '10+', label: 'Proyek Selesai', rot: 'rotate-[0.8deg]' },
-              { num: '100%', label: 'Dedikasi', rot: '-rotate-[0.5deg]' },
+              { num: '3+', label: localeText(id, 'Years Experience', 'Tahun Pengalaman'), rot: '-rotate-1' },
+              { num: '10+', label: localeText(id, 'Projects Completed', 'Proyek Selesai'), rot: 'rotate-[0.8deg]' },
+              { num: '100%', label: localeText(id, 'Dedication', 'Dedikasi'), rot: '-rotate-[0.5deg]' },
             ].map((s) => (
               <div key={s.label} className={`bg-[#FFFCF0] border-2 border-[#1E1810] rounded-[6px_10px_8px_4px] px-5 py-4 text-center min-w-[110px] ${s.rot} shadow-[3px_3px_0_#1E1810] transition-all duration-200 hover:rotate-0 hover:scale-[1.03] hover:shadow-[5px_5px_0_#1E1810]`}>
                 <span className="font-caveat text-4xl font-bold text-[#1E1810] block">{s.num}</span>
@@ -383,24 +393,25 @@ function About() {
 }
 
 function Projects() {
+  const id = isIndonesian()
   return (
     <section id="projects" className="py-16 md:py-20 px-5 sm:px-10 md:px-16 max-w-[1100px] mx-auto">
       <span className="font-caveat text-lg text-[#5C4F3D] mb-1.5 block">// 02</span>
-      <SecHeading underlineColor="#A8D4F5">Proyek Saya</SecHeading>
+      <SecHeading underlineColor="#A8D4F5">{localeText(id, 'My Projects', 'Proyek Saya')}</SecHeading>
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8 mt-2">
         {projects.map((p) => (
           <FadeIn key={p.id} delay={p.delay}>
             <div className={`border-[2.5px] border-[#1E1810] rounded-[8px_14px_10px_12px] bg-[#FFF8E1] relative shadow-[5px_5px_0_#1E1810] transition-all duration-200 ${p.rotate} hover:rotate-0! hover:-translate-y-1 hover:shadow-[8px_8px_0_#1E1810]`}>
               <div className={`absolute -top-3.5 left-1/2 -translate-x-1/2 -rotate-2 w-[70px] h-[22px] ${p.tapeBg} border border-[rgba(100,120,200,0.3)] rounded-sm z-2`} />
               <div className={`w-full h-[200px] border-b-[2.5px] border-[#1E1810] relative overflow-hidden ${p.thumbBg}`}>
-                <img src={p.thumb} alt={p.title} className="w-full h-full object-cover object-top" />
+                <img src={p.thumb} alt={p.title[id ? 1 : 0]} className="w-full h-full object-cover object-top" />
                 <span className={`absolute top-3 right-3 font-caveat text-[13px] font-bold px-2.5 py-0.5 border-2 border-[#1E1810] rounded-full ${p.badgeBg || 'bg-[#FFFCF0]'}`}>
                   {p.badge}
                 </span>
               </div>
               <div className="p-5 md:p-6">
-                <h3 className="font-caveat text-2xl font-bold text-[#1E1810] mb-2.5 leading-tight">{p.title}</h3>
-                <p className="text-[15px] text-[#3E3428] leading-[1.75] mb-4">{p.desc}</p>
+                <h3 className="font-caveat text-2xl font-bold text-[#1E1810] mb-2.5 leading-tight">{p.title[id ? 1 : 0]}</h3>
+                <p className="text-[15px] text-[#3E3428] leading-[1.75] mb-4">{p.desc[id ? 1 : 0]}</p>
                 <div className="flex flex-wrap gap-2 mb-5">
                   {p.tags.map((t) => (
                     <span key={t.label} className={`font-caveat text-[15px] px-3 py-0.5 border-2 border-[#1E1810] rounded-full font-semibold ${t.bg || 'bg-[#FFFCF0]'}`}>
@@ -409,7 +420,7 @@ function Projects() {
                   ))}
                 </div>
                 <div className="flex gap-3">
-                  <a href={p?.link ? p?.link : "#"} target="_blank" className="font-caveat text-base font-bold px-4 py-1.5 border-2 border-[#1E1810] rounded-[5px_8px_6px_7px] bg-[#1E1810] text-[#FFFCF0] no-underline transition-all duration-150 hover:-translate-x-0.5 hover:-translate-y-0.5 hover:shadow-[3px_3px_0_#1E1810]">Lihat</a>
+                  <a href={p?.link ? p?.link : "#"} target="_blank" className="font-caveat text-base font-bold px-4 py-1.5 border-2 border-[#1E1810] rounded-[5px_8px_6px_7px] bg-[#1E1810] text-[#FFFCF0] no-underline transition-all duration-150 hover:-translate-x-0.5 hover:-translate-y-0.5 hover:shadow-[3px_3px_0_#1E1810]">{localeText(id, 'View', 'Lihat')}</a>
                 </div>
               </div>
             </div>
@@ -421,6 +432,7 @@ function Projects() {
 }
 
 function Skills() {
+  const id = isIndonesian()
   return (
     <section id="skills" className="py-16 md:py-20 px-5 sm:px-10 md:px-16 max-w-[1100px] mx-auto">
       <span className="font-caveat text-lg text-[#5C4F3D] mb-1.5 block">// 03</span>
@@ -433,7 +445,7 @@ function Skills() {
                 <div className={`w-8 h-8 border-2 border-[#1E1810] rounded-full flex items-center justify-center text-base shrink-0 ${cat.iconBg}`}>
                   {cat.icon}
                 </div>
-                {cat.title}
+                {cat.title === 'Tools Lainnya' ? localeText(id, 'Other Tools', 'Tools Lainnya') : cat.title}
               </div>
               <div className="grid grid-cols-2 gap-3">
                 {cat.skills.map((sk) => (
@@ -459,6 +471,7 @@ function Skills() {
 }
 
 function Contact() {
+  const id = isIndonesian()
   const ref = useRef<HTMLButtonElement | null>(null);
   const state = { succeeded: false }
   const [status, setStatus] = useState<'idle' | 'sending' | 'success' | 'error'>('idle')
@@ -539,11 +552,11 @@ function Contact() {
   return (
     <section id="contact" className="py-16 md:py-20 px-5 sm:px-10 md:px-16 max-w-[1100px] mx-auto relative">
       <span className="font-caveat text-lg text-[#5C4F3D] mb-1.5 block">// 04</span>
-      <SecHeading underlineColor="#B8E8A0">Hubungi Saya</SecHeading>
+      <SecHeading underlineColor="#B8E8A0">{localeText(id, 'Contact Me', 'Hubungi Saya')}</SecHeading>
       <div className="grid grid-cols-1 md:grid-cols-[1fr_1.2fr] gap-8 md:gap-12 items-start">
         <FadeIn>
           <p className="text-base leading-[1.8] text-[#3E3428] mb-7">
-            Punya ide proyek, pertanyaan, atau sekadar ingin menyapa? Kirim pesan — saya biasanya balas dalam 1×24 jam!
+            {localeText(id, 'Have a project idea, a question, or simply want to say hello? Send a message—I usually reply within 24 hours!', 'Punya ide proyek, pertanyaan, atau sekadar ingin menyapa? Kirim pesan — saya biasanya balas dalam 1×24 jam!')}
           </p>
           {[
             { icon: <IconMail className="w-5 h-5" />, text: 'dev.blankeistein@gmail.com' },
@@ -559,7 +572,7 @@ function Contact() {
           ))}
           <div className="mt-8 p-5 border-2 border-dashed border-[#8B7D6B] rounded-[8px_14px_10px_6px] bg-[#FFF8E1] rotate-[-0.6deg] max-w-[320px]">
             <p className="font-caveat text-lg text-[#3E3428] leading-normal">
-              "Kode yang baik adalah kode yang dipahami oleh manusia, bukan hanya komputer." <IconStar className="inline w-4 h-4" />
+              {localeText(id, '"Good code is code understood by humans, not just computers."', '"Kode yang baik adalah kode yang dipahami oleh manusia, bukan hanya komputer."')} <IconStar className="inline w-4 h-4" />
             </p>
           </div>
         </FadeIn>
@@ -567,9 +580,9 @@ function Contact() {
           <form className="border-[2.5px] border-[#1E1810] rounded-[8px_14px_10px_12px] p-6 md:p-8 bg-[#FFF8E1] shadow-[5px_5px_0_#1E1810] rotate-[0.4deg] relative" onSubmit={handleSubmit}>
             <div className="absolute -top-3.5 right-9 w-5 h-5 bg-[#FFCBA4] rounded-full border-2 border-[#1E1810] shadow-[1px_2px_0_#1E1810]" />
             {[
-              { label: 'Nama', name: 'nama', type: 'text', placeholder: 'Nama lengkap kamu...' },
+              { label: localeText(id, 'Name', 'Nama'), name: 'nama', type: 'text', placeholder: localeText(id, 'Your full name...', 'Nama lengkap kamu...') },
               { label: 'Email', name: 'email', type: 'email', placeholder: 'email@example.com' },
-              { label: 'Subjek', name: 'subjek', type: 'text', placeholder: 'Tentang apa?' },
+              { label: localeText(id, 'Subject', 'Subjek'), name: 'subjek', type: 'text', placeholder: localeText(id, 'What is it about?', 'Tentang apa?') },
             ].map((f) => (
               <div key={f.label} className="mb-5 space-y-1">
                 <label className="font-caveat text-lg font-bold block mb-1.5 text-[#1E1810]">{f.label}</label>
@@ -582,20 +595,20 @@ function Contact() {
               </div>
             ))}
             <div className="mb-5">
-              <label className="font-caveat text-lg font-bold block mb-1.5 text-[#1E1810]">Pesan</label>
+              <label className="font-caveat text-lg font-bold block mb-1.5 text-[#1E1810]">{localeText(id, 'Message', 'Pesan')}</label>
               <textarea
-                placeholder="Ceritakan proyekmu atau pertanyaanmu..."
+                placeholder={localeText(id, 'Tell me about your project or question...', 'Ceritakan proyekmu atau pertanyaanmu...')}
                 className="w-full font-patrick text-[15px] px-3.5 py-2.5 border-2 border-[#1E1810] rounded-[5px_9px_7px_6px] bg-[#FFFCF0] text-[#1E1810] outline-none transition-shadow duration-150 focus:shadow-[3px_3px_0_#1E1810] min-h-[110px] resize-y"
                 name="message"
               />
             </div>
             <div className="mb-5">
-              {TURNSTILE_SITE_KEY ? <div ref={turnstileRef} /> : <p className="text-sm text-red-600">Proteksi form belum dikonfigurasi.</p>}
+              {TURNSTILE_SITE_KEY ? <div ref={turnstileRef} /> : <p className="text-sm text-red-600">{localeText(id, 'Form protection has not been configured.', 'Proteksi form belum dikonfigurasi.')}</p>}
             </div>
             <button type="submit" disabled={status === 'sending'} className="w-full font-caveat text-2xl font-bold py-3 bg-[#1E1810] text-[#FFFCF0] border-[2.5px] border-[#1E1810] rounded-[6px_12px_8px_10px] cursor-pointer transition-all duration-150 hover:-translate-x-0.5 hover:-translate-y-0.5 hover:shadow-[4px_4px_0_#8B7D6B] flex items-center justify-center gap-2 disabled:cursor-wait disabled:opacity-70">
-              {status === 'sending' ? 'Mengirim...' : status === 'success' ? '✓ Terkirim!' : 'Kirim Pesan'} <IconSend className="w-5 h-5" />
+              {status === 'sending' ? localeText(id, 'Sending...', 'Mengirim...') : status === 'success' ? localeText(id, '✓ Sent!', '✓ Terkirim!') : localeText(id, 'Send Message', 'Kirim Pesan')} <IconSend className="w-5 h-5" />
             </button>
-            {status === 'error' && <p className="mt-3 text-center text-red-600">Pesan gagal dikirim. Silakan coba lagi.</p>}
+            {status === 'error' && <p className="mt-3 text-center text-red-600">{localeText(id, 'Your message could not be sent. Please try again.', 'Pesan gagal dikirim. Silakan coba lagi.')}</p>}
           </form>
         </FadeIn>
       </div>
@@ -607,15 +620,22 @@ function Contact() {
 }
 
 function Footer() {
+  const id = isIndonesian()
   return (
     <footer className="border-t-2 border-[#D4C9A8] px-5 sm:px-10 md:px-16 py-6 flex items-center justify-between font-caveat text-base text-[#5C4F3D] flex-col sm:flex-row gap-2 text-center sm:text-left">
-      <span>dibuat dengan <IconHeart className="inline w-4 h-4 text-red-400" /> + <IconCoffee className="inline w-4 h-4" /> oleh <strong className="text-[#1E1810]">Andika + teman AI-nya</strong></span>
+      <span>{localeText(id, 'made with', 'dibuat dengan')} <IconHeart className="inline w-4 h-4 text-red-400" /> + <IconCoffee className="inline w-4 h-4" /> {localeText(id, 'by', 'oleh')} <strong className="text-[#1E1810]">{localeText(id, 'Andika + his AI friend', 'Andika + teman AI-nya')}</strong></span>
       <span>© {new Date().getFullYear()} · All rights reserved</span>
     </footer>
   )
 }
 
 export default function App() {
+  const id = isIndonesian()
+
+  useEffect(() => {
+    document.documentElement.lang = id ? 'id' : 'en'
+  }, [id])
+
   return (
     <>
       {/* Notebook sidebar — hidden on mobile */}
