@@ -15,6 +15,7 @@ import thumbClassChatting from './assets/thumb-class-chatting.webp'
 import thumbSquish from './assets/thumb-squish.webp'
 import avatar from './assets/avatar.svg'
 import heroArrow from './assets/hero-arrow.svg'
+import PencilLayer from './components/PencilLayer'
 
 const CONTACT_ENDPOINT = import.meta.env.VITE_CONTACT_ENDPOINT || '/api/contact'
 const TURNSTILE_SITE_KEY = import.meta.env.VITE_TURNSTILE_SITE_KEY
@@ -726,7 +727,7 @@ export default function App() {
   }, [id])
 
   return (
-    <>
+    <div className="relative">
       {/* Notebook sidebar — hidden on mobile */}
       <div className="hidden md:block fixed left-0 top-0 bottom-0 w-[52px] bg-[#FFF8E1] border-r-[3px] border-[#D4C9A8] z-10 pointer-events-none" />
       <div
@@ -754,6 +755,7 @@ export default function App() {
       <div className="md:pl-[68px]">
         <Footer />
       </div>
-    </>
+      <PencilLayer indonesian={id} />
+    </div>
   )
 }
