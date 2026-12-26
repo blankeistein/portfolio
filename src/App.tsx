@@ -11,6 +11,7 @@ import IconHeart from './assets/icons/IconHeart'
 import IconSend from './assets/icons/IconSend'
 import thumbAbsensi from './assets/thumb-absensi.svg'
 import thumbKasir from './assets/thumb-kasir.svg'
+import thumbClassChatting from './assets/thumb-class-chatting.webp'
 import thumbSquish from './assets/thumb-squish.webp'
 import avatar from './assets/avatar.svg'
 import heroArrow from './assets/hero-arrow.svg'
@@ -48,6 +49,30 @@ type Project = {
 const projects: Project[] = [
   {
     id: 1,
+    title: 'Class Chatting',
+    desc: [
+      'An Android learning app by Lestari Ilmu, where I work. Students read digital books, watch lesson videos, and chat with their teachers. I help develop it, including the web app teachers use to create exams. It has 10,000+ downloads on Google Play.',
+      'Aplikasi belajar Android dari Lestari Ilmu, tempat saya bekerja. Siswa bisa membaca buku digital, menonton video materi, dan mengobrol dengan guru. Saya ikut mengembangkannya, termasuk web untuk guru membuat ujian. Sudah diunduh 10 ribu+ kali di Play Store.',
+    ],
+    badge: ['Education', 'Pendidikan'],
+    badgeBg: '',
+    tags: [
+      { label: 'React', bg: 'bg-[#FFCBA4]' },
+      { label: 'Next.js', bg: 'bg-[#A8D4F5]' },
+      { label: 'Firebase', bg: 'bg-[#FFE566]' },
+      { label: 'Android', bg: 'bg-[#B8E8A0]' },
+    ],
+    thumb: thumbClassChatting,
+    thumbBg: 'bg-[#FFC502]',
+    rotate: 'rotate-[0.5deg]',
+    delay: '',
+    tapeBg: 'bg-[rgba(200,220,255,0.55)]',
+    links: [
+      { label: ['Google Play', 'Lihat di Play Store'], href: 'https://play.google.com/store/apps/details?id=mgt.li.classchatting' },
+    ],
+  },
+  {
+    id: 2,
     title: 'Squish UI',
     desc: [
       'An open source library of 80+ React components for shadcn/ui. Every button drops when pressed and springs back, and one base colour restyles the whole theme. There is a Flutter version on pub.dev too.',
@@ -72,7 +97,7 @@ const projects: Project[] = [
     ],
   },
   {
-    id: 2,
+    id: 3,
     title: 'SajiOS',
     desc: [
       'One system for a whole restaurant: checkout, kitchen display, ingredient stock, payroll, and profit and loss. The Android checkout app keeps taking orders when the internet drops, then syncs them once it is back.',
@@ -94,7 +119,7 @@ const projects: Project[] = [
     links: [],
   },
   {
-    id: 3,
+    id: 4,
     title: 'Presensia',
     desc: [
       'An attendance and HR app. Staff clock in at a kiosk that recognises their face, while leave, overtime, salary advances, payslips, and income tax are all handled in one place.',
@@ -119,8 +144,8 @@ const projects: Project[] = [
 
 const earlierWork: { title: [english: string, indonesian: string]; desc: [english: string, indonesian: string]; href?: string }[] = [
   {
-    title: ['Lestari Ilmu website and learning app', 'Website & aplikasi belajar Lestari Ilmu'],
-    desc: ['At my workplace, I built the website and help develop the learning app.', 'Di tempat saya bekerja, saya membuat website-nya dan ikut mengembangkan aplikasi pembelajarannya.'],
+    title: ['Lestari Ilmu website', 'Website Lestari Ilmu'],
+    desc: ['The website of the publisher I work for.', 'Website penerbit tempat saya bekerja.'],
     href: 'https://lestariilmu.id',
   },
   {
@@ -438,12 +463,12 @@ function Projects() {
     <section id="projects" className="py-16 md:py-20 px-5 sm:px-10 md:px-16 max-w-[1100px] mx-auto">
       <span className="font-caveat text-lg text-[#5C4F3D] mb-1.5 block">// 02</span>
       <SecHeading underlineColor="#A8D4F5">{localeText(id, 'Recent Projects', 'Proyek Terbaru')}</SecHeading>
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8 mt-2">
+      <div className="grid grid-cols-1 sm:grid-cols-2 gap-8 md:gap-10 mt-2 items-start">
         {projects.map((p) => (
           <FadeIn key={p.id} delay={p.delay}>
             <div className={`border-[2.5px] border-[#1E1810] rounded-[8px_14px_10px_12px] bg-[#FFF8E1] relative shadow-[5px_5px_0_#1E1810] transition-all duration-200 ${p.rotate} hover:rotate-0! hover:-translate-y-1 hover:shadow-[8px_8px_0_#1E1810]`}>
               <div className={`absolute -top-3.5 left-1/2 -translate-x-1/2 -rotate-2 w-[70px] h-[22px] ${p.tapeBg} border border-[rgba(100,120,200,0.3)] rounded-sm z-2`} />
-              <div className={`w-full h-[200px] border-b-[2.5px] border-[#1E1810] relative overflow-hidden ${p.thumbBg}`}>
+              <div className={`w-full h-[200px] md:h-[250px] border-b-[2.5px] border-[#1E1810] relative overflow-hidden ${p.thumbBg}`}>
                 <img src={p.thumb} alt={localeText(id, `Preview of ${p.title}`, `Gambaran ${p.title}`)} className="w-full h-full object-cover object-top" />
                 <span className={`absolute top-3 right-3 font-caveat text-[13px] font-bold px-2.5 py-0.5 border-2 border-[#1E1810] rounded-full ${p.badgeBg || 'bg-[#FFFCF0]'}`}>
                   {p.badge[id ? 1 : 0]}
