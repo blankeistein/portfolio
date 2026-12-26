@@ -51,15 +51,13 @@ const projects: Project[] = [
     id: 1,
     title: 'Class Chatting',
     desc: [
-      'An Android learning app by Lestari Ilmu, where I work. Students read digital books, watch lesson videos, and chat with their teachers. I help develop it, including the web app teachers use to create exams. It has 10,000+ downloads on Google Play.',
-      'Aplikasi belajar Android dari Lestari Ilmu, tempat saya bekerja. Siswa bisa membaca buku digital, menonton video materi, dan mengobrol dengan guru. Saya ikut mengembangkannya, termasuk web untuk guru membuat ujian. Sudah diunduh 10 ribu+ kali di Play Store.',
+      'An Android learning app by Lestari Ilmu, where I work. Students read digital books, watch lesson videos, and chat with their teachers. I designed the app. It has 10,000+ downloads on Google Play.',
+      'Aplikasi belajar Android dari Lestari Ilmu, tempat saya bekerja. Siswa bisa membaca buku digital, menonton video materi, dan mengobrol dengan guru. Saya yang mendesain aplikasinya. Sudah diunduh 10 ribu+ kali di Play Store.',
     ],
     badge: ['Education', 'Pendidikan'],
     badgeBg: '',
     tags: [
-      { label: 'React', bg: 'bg-[#FFCBA4]' },
-      { label: 'Next.js', bg: 'bg-[#A8D4F5]' },
-      { label: 'Firebase', bg: 'bg-[#FFE566]' },
+      { label: 'UI Design', bg: 'bg-[#FFB5CC]' },
       { label: 'Android', bg: 'bg-[#B8E8A0]' },
     ],
     thumb: thumbClassChatting,
@@ -68,7 +66,7 @@ const projects: Project[] = [
     delay: '',
     tapeBg: 'bg-[rgba(200,220,255,0.55)]',
     links: [
-      { label: ['Google Play', 'Lihat di Play Store'], href: 'https://play.google.com/store/apps/details?id=mgt.li.classchatting' },
+      { label: ['Open the app', 'Buka aplikasinya'], href: 'https://play.google.com/store/apps/details?id=mgt.li.classchatting' },
     ],
   },
   {
@@ -469,7 +467,14 @@ function Projects() {
             <div className={`border-[2.5px] border-[#1E1810] rounded-[8px_14px_10px_12px] bg-[#FFF8E1] relative shadow-[5px_5px_0_#1E1810] transition-all duration-200 ${p.rotate} hover:rotate-0! hover:-translate-y-1 hover:shadow-[8px_8px_0_#1E1810]`}>
               <div className={`absolute -top-3.5 left-1/2 -translate-x-1/2 -rotate-2 w-[70px] h-[22px] ${p.tapeBg} border border-[rgba(100,120,200,0.3)] rounded-sm z-2`} />
               <div className={`w-full h-[200px] md:h-[250px] border-b-[2.5px] border-[#1E1810] relative overflow-hidden ${p.thumbBg}`}>
-                <img src={p.thumb} alt={localeText(id, `Preview of ${p.title}`, `Gambaran ${p.title}`)} className="w-full h-full object-cover object-top" />
+                {p.links[0] ? (
+                  // Same target as the first button below, so keyboard and screen reader users only meet it once.
+                  <a href={p.links[0].href} target="_blank" rel="noreferrer" tabIndex={-1} aria-hidden="true" className="block w-full h-full">
+                    <img src={p.thumb} alt="" className="w-full h-full object-cover object-top" />
+                  </a>
+                ) : (
+                  <img src={p.thumb} alt={localeText(id, `Preview of ${p.title}`, `Gambaran ${p.title}`)} className="w-full h-full object-cover object-top" />
+                )}
                 <span className={`absolute top-3 right-3 font-caveat text-[13px] font-bold px-2.5 py-0.5 border-2 border-[#1E1810] rounded-full ${p.badgeBg || 'bg-[#FFFCF0]'}`}>
                   {p.badge[id ? 1 : 0]}
                 </span>
