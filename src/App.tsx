@@ -119,8 +119,8 @@ const projects: Project[] = [
 
 const earlierWork: { title: [english: string, indonesian: string]; desc: [english: string, indonesian: string]; href?: string }[] = [
   {
-    title: ['Lestari Ilmu website', 'Website Lestari Ilmu'],
-    desc: ['The website of the organisation I work for.', 'Website instansi tempat saya bekerja.'],
+    title: ['Lestari Ilmu website and learning app', 'Website & aplikasi belajar Lestari Ilmu'],
+    desc: ['At my workplace, I built the website and help develop the learning app.', 'Di tempat saya bekerja, saya membuat website-nya dan ikut mengembangkan aplikasi pembelajarannya.'],
     href: 'https://lestariilmu.id',
   },
   {
@@ -369,7 +369,7 @@ function Hero() {
           </span>
         </p>
         <p className="text-[16px] md:text-[17px] text-[#3E3428] leading-[1.8] max-w-[480px] mb-9 mx-auto md:mx-0">
-          {localeText(id, 'I build web apps that take over manual work, from restaurant checkouts to staff attendance and payslips. Mostly with Laravel, React, and TypeScript.', 'Saya membuat aplikasi web yang menggantikan pekerjaan manual, dari kasir restoran sampai absensi dan slip gaji karyawan. Biasanya dengan Laravel, React, dan TypeScript.')}
+          {localeText(id, 'I like turning ideas and everyday problems into apps that are easy to use. Web is my main focus, and I am now branching out into mobile.', 'Saya suka mengubah ide dan masalah sehari-hari menjadi aplikasi yang enak dipakai. Fokus utama saya di web, dan sekarang mulai merambah ke mobile.')}
         </p>
         <div className="flex gap-4 flex-wrap justify-center md:justify-start">
           <a href="#projects" className="font-caveat text-xl font-bold px-7 py-2.5 border-[2.5px] border-[#1E1810] rounded-[6px_12px_8px_10px] bg-[#1E1810] text-[#FFFCF0] no-underline transition-all duration-150 hover:-translate-x-0.5 hover:-translate-y-0.5 hover:shadow-[4px_4px_0_#1E1810]">
